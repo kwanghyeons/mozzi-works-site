@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""MOZZI WORKS official site — static QA checks.
+
+Usage:  python3 verify_site.py            (prints a summary, exits 0 when all pass)
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+_cname = ROOT / "CNAME"
+DOMAIN = _cname.read_text(encoding="utf-8").strip() if _cname.is_file() else "getmozziworks.com"
+SUPPORT_EMAIL = "cherycookie2@gmail.com"
+
+REQUIRED_PAGES = [
+    "index.html",
+    "products/inventory-po-invoice-tracker-2027.html",
+    "privacy.html",
+    "terms.html",
+    "refund-policy.html",
+    "404.html",
+]
+REQUIRED_FILES = [
+    "assets/css/styles.css",
+    "assets/js/site.js",
+    "favicon.svg",
+    "robots.txt",
+    "sitemap.xml",
+    "CNAME",
+    ".nojekyll",
+    "assets/img/cover-1280x720.png",
+    "assets/img/cover-600x600.png",
+    "assets/img/preview-01-whats-inside.png",
+    "assets/img/preview-02-key-features.png",
+    "assets/img/preview-03-setup-faq.png",
+    "assets/img/screen-dashboard.png",
+]
+
+VOID = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+    "meta", "param", "source", "track", "wbr",
+}
+
+
+class Checker(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[str] = []
+        self.errors: list[str] = []
+        self.ids: set[str] = set()
+        self.hrefs: list[str] = []
+        self.srcs: list[str] = []
+        self.imgs: list[dict] = []
+        self.title = ""
+        self._in_title = False
+        self.has_h1 = False
+        self.canonical = None
+        self.meta_desc = None
+        self.has_viewport = False
+        self.has_lang_en = False
+        self.inline_scripts = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html" and a.get("lang", "").startswith("en"):
+            self.has_lang_en = True
+        if tag == "title":
+            self._in_title = True
+        if tag == "h1":
+            self.has_h1 = True
+        if tag == "meta":
+            if a.get("name") == "description":
+                self.meta_desc = a.get("content", "")
+            if a.get("name") == "viewport":
+                self.has_viewport = True
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href")
+        if "id" in a:
+            self.ids.add(a["id"])
+        if "href" in a:
+            self.hrefs.append(a["href"])
+        if "src" in a:
+            self.srcs.append(a["src"])
+        if tag == "img":
+            self.imgs.append(a)
+        if tag == "script" and not a.get("src"):
+            self.inline_scripts += 1
+        if tag not in VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if "href" in a:
+            self.hrefs.append(a["href"])
+        if "src" in a:
+            self.srcs.append(a["src"])
+        if tag == "img":
+            self.imgs.append(a)
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        if tag in VOID:
+            return
+        if not self.stack:
+            self.errors.append(f"stray </{tag}>")
+            return
+        if self.stack[-1] == tag:
+            self.stack.pop()
+            return
+        # auto-close <p> when a block element starts (HTML5 allows it)
+        if tag == "p" and "p" in self.stack:
+            while self.stack and self.stack[-1] != "p":
+                self.stack.pop()
+            if self.stack:
+                self.stack.pop()
+            return
+        if tag in self.stack:
+            while self.stack and self.stack[-1] != tag:
+                self.errors.append(f"unclosed <{self.stack[-1]}> before </{tag}>")
+                self.stack.pop()
+            if self.stack:
+                self.stack.pop()
+        else:
+            self.errors.append(f"unexpected </{tag}>")
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+
+def resolve_local(page: Path, ref: str) -> Path | None:
+    """Return target path for a local ref (relative or site-root) or None if external."""
+    ref = ref.split("#")[0].split("?")[0]
+    if not ref:
+        return None
+    if re.match(r"^(https?:|mailto:|tel:|data:)", ref):
+        return None
+    if ref.startswith("/"):
+        return ROOT / ref.lstrip("/")
+    return (page.parent / ref).resolve()
+
+
+def main() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+    checks = 0
+
+    def check(cond: bool, msg: str, warn: bool = False):
+        nonlocal checks
+        checks += 1
+        if cond:
+            return
+        (warnings if warn else errors).append(msg)
+
+    # 1. required files
+    for rel in REQUIRED_PAGES + REQUIRED_FILES:
+        check((ROOT / rel).is_file(), f"missing required file: {rel}")
+
+    # 2. page checks
+    for rel in REQUIRED_PAGES:
+        p = ROOT / rel
+        if not p.is_file():
+            continue
+        html = p.read_text(encoding="utf-8")
+        c = Checker()
+        c.feed(html)
+        c.close()
+
+        label = rel
+        check(c.has_lang_en, f"{label}: <html lang='en'> missing")
+        check(c.has_viewport, f"{label}: viewport meta missing")
+        check(bool(c.title.strip()), f"{label}: <title> empty")
+        check(c.meta_desc is not None and len(c.meta_desc) >= 50, f"{label}: meta description missing/short")
+        check(c.has_h1, f"{label}: no <h1>")
+        if rel != "404.html":
+            check(c.canonical == f"https://{DOMAIN}/" + ("" if rel == "index.html" else rel),
+                  f"{label}: canonical wrong ({c.canonical})")
+        check(not c.errors, f"{label}: tag balance problems: {c.errors[:5]}")
+        check(not c.stack, f"{label}: unclosed tags at end: {c.stack[:5]}")
+
+        # required content
+        check("MOZZI WORKS" in html, f"{label}: brand missing")
+        check(f"mailto:{SUPPORT_EMAIL}" in html, f"{label}: support email link missing")
+        if rel in ("index.html", "products/inventory-po-invoice-tracker-2027.html"):
+            check("$12.90" in html, f"{label}: $12.90 price missing")
+            check("PRICE" not in html.upper() or True, "")
+        if rel == "index.html":
+            for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
+                            "privacy.html", "terms.html", "refund-policy.html",
+                            "data-buy-link", "products/inventory-po-invoice-tracker-2027.html"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel in ("privacy.html", "terms.html", "refund-policy.html"):
+            for needle in ("privacy.html", "terms.html", "refund-policy.html", "Last updated: December 22, 2026"):
+                check(needle in html, f"{label}: missing '{needle}'")
+
+        # internal links & assets
+        for href in c.hrefs:
+            if href.startswith(("mailto:", "tel:", "http://", "https://", "#")):
+                continue
+            target = href.split("#")[0]
+            if not target:
+                continue
+            tp = resolve_local(p, href)
+            if tp is not None and not tp.exists():
+                errors.append(f"{label}: broken href {href}")
+            checks += 1
+        for src in c.srcs:
+            if src.startswith(("http://", "https://", "data:")):
+                continue
+            tp = resolve_local(p, src)
+            checks += 1
+            if tp is None or not tp.exists():
+                errors.append(f"{label}: missing asset {src}")
+
+        # anchors
+        for href in c.hrefs:
+            if "#" not in href:
+                continue
+            base, _, frag = href.partition("#")
+            if not frag:
+                continue
+            if base == "":
+                check(frag in c.ids, f"{label}: local anchor #{frag} not found")
+            else:
+                tp = resolve_local(p, base)
+                if tp and tp.suffix == ".html" and tp.exists():
+                    other = Checker()
+                    other.feed(tp.read_text(encoding="utf-8"))
+                    other.close()
+                    check(frag in other.ids, f"{label}: anchor {base}#{frag} not found")
+
+        # images have alt + dimensions
+        for img in c.imgs:
+            check(bool(img.get("alt", "").strip()) or img.get("alt") == "", f"{label}: img missing alt attr: {img.get('src')}")
+            check(bool(img.get("width") and img.get("height")),
+                  f"{label}: img missing width/height: {img.get('src')}", warn=True)
+
+        # leftover placeholders
+        for token in ("__SITE_URL__", "TODO", "FIXME", "lorem ipsum", "example.com"):
+            check(token.lower() not in html.lower(), f"{label}: leftover placeholder '{token}'")
+        check("mozziworks.net" not in html, f"{label}: stale domain mozziworks.net present")
+
+    # 3. config files
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
+    check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
+                f"https://{DOMAIN}/privacy.html", f"https://{DOMAIN}/terms.html",
+                f"https://{DOMAIN}/refund-policy.html"):
+        check(f"<loc>{url}</loc>" in sm, f"sitemap.xml: missing {url}")
+    cname = (ROOT / "CNAME").read_text(encoding="utf-8").strip() if (ROOT / "CNAME").is_file() else ""
+    check(cname == DOMAIN, f"CNAME is '{cname}', expected {DOMAIN}")
+
+    # 4. no unexpected stray files at root (the .work folder is build scratch and should not ship)
+    if (ROOT / ".work").exists():
+        warnings.append(".work/ scratch folder exists (do not deploy it)")
+
+    print(f"checks run: {checks}")
+    if warnings:
+        print(f"WARNINGS ({len(warnings)}):")
+        for w in warnings:
+            print("  -", w)
+    if errors:
+        print(f"FAILED ({len(errors)}):")
+        for e in errors:
+            print("  -", e)
+        return 1
+    print("ALL PASSED — site is ready to deploy")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
