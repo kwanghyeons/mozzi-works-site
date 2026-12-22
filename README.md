@@ -23,8 +23,8 @@ Static site for **getmozziworks.com** (GitHub Pages), built 2026-12-22 for the C
 - Brand: **MOZZI WORKS** · operator: Kwanghyeon Baek · Seoul, Republic of Korea
 - Support email: **cherycookie2@gmail.com** (shown in header/footer/support of every page, `mailto:` links)
 - Product: **2027 Inventory, Purchase Order & Invoice Tracker** — **$12.90 USD** one-time, ZIP of 5 files
-- Checkout: **Creem** (Merchant of Record) — all "Buy" links are `data-buy-link` → `https://www.creem.io/mozzi-works`
-  (replace with the direct product checkout URL once created in Creem: `sed -i 's#https://www.creem.io/mozzi-works#<new-url>#g' *.html products/*.html`)
+- Checkout: **Creem** (Merchant of Record) — all "Buy" links are `data-buy-link` → `https://www.creem.io/product/prod_6bO6gdkaup9ykO4pX8sJTx`
+  (replace with the direct product checkout URL once created in Creem: `sed -i 's#https://www.creem.io/product/prod_6bO6gdkaup9ykO4pX8sJTx#<new-url>#g' *.html products/*.html`)
 - Postal address / phone are intentionally **not** published on the site (the operator keeps them private, as on BOOTH "on request"); the legal pages state "Seoul, Republic of Korea" + support email. Add them only if Creem review asks.
 
 ## Deploy to GitHub Pages
