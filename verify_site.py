@@ -20,6 +20,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 REQUIRED_PAGES = [
     "index.html",
     "products/inventory-po-invoice-tracker-2027.html",
+    "products/content-calendar-ad-roas-tracker-2027.html",
     "privacy.html",
     "terms.html",
     "refund-policy.html",
@@ -39,6 +40,11 @@ REQUIRED_FILES = [
     "assets/img/preview-02-key-features.png",
     "assets/img/preview-03-setup-faq.png",
     "assets/img/screen-dashboard.png",
+    "assets/img/marketing-cover-1280x720.png",
+    "assets/img/marketing-preview-01-whats-inside.png",
+    "assets/img/marketing-preview-02-key-features.png",
+    "assets/img/marketing-preview-03-setup-faq.png",
+    "assets/img/marketing-screen-dashboard.png",
 ]
 
 VOID = {
@@ -189,13 +195,18 @@ def main() -> int:
         # required content
         check("MOZZI WORKS" in html, f"{label}: brand missing")
         check(f"mailto:{SUPPORT_EMAIL}" in html, f"{label}: support email link missing")
-        if rel in ("index.html", "products/inventory-po-invoice-tracker-2027.html"):
+        if rel in ("index.html", "products/inventory-po-invoice-tracker-2027.html", "products/content-calendar-ad-roas-tracker-2027.html"):
             check("$12.90" in html, f"{label}: $12.90 price missing")
             check("PRICE" not in html.upper() or True, "")
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "products/inventory-po-invoice-tracker-2027.html"):
+                            "data-buy-link", "products/inventory-po-invoice-tracker-2027.html",
+                            "products/content-calendar-ad-roas-tracker-2027.html"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/content-calendar-ad-roas-tracker-2027.html":
+            for needle in ("https://www.creem.io/product/prod_36yYXfY2adqARzMGrcldGA",
+                            "https://payhip.com/b/X07ig", "data-buy-link"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel in ("privacy.html", "terms.html", "refund-policy.html"):
             for needle in ("privacy.html", "terms.html", "refund-policy.html", "Last updated: December 22, 2026"):
@@ -253,6 +264,7 @@ def main() -> int:
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
     for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
+                f"https://{DOMAIN}/products/content-calendar-ad-roas-tracker-2027.html",
                 f"https://{DOMAIN}/privacy.html", f"https://{DOMAIN}/terms.html",
                 f"https://{DOMAIN}/refund-policy.html"):
         check(f"<loc>{url}</loc>" in sm, f"sitemap.xml: missing {url}")
