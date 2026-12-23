@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/complete-business-startup-bundle-2027.html",
     "products/inventory-po-invoice-tracker-2027.html",
     "products/content-calendar-ad-roas-tracker-2027.html",
     "products/small-business-bookkeeping-tax-tracker-2027.html",
@@ -81,6 +82,10 @@ REQUIRED_FILES = [
     "assets/img/pitchdeck-screen-unit.png",
     "assets/img/pitchdeck-screen-financials.png",
     "assets/img/pitchdeck-screen-usefunds.png",
+    "assets/img/bundle-cover-1280x720.png",
+    "assets/img/bundle-cover-600x600.png",
+    "assets/img/bundle-preview-01-whats-inside.png",
+    "assets/img/bundle-preview-02-save-41pct.png",
 ]
 
 VOID = {
@@ -248,7 +253,11 @@ def main() -> int:
                             "https://payhip.com/b/dckEH",
                             "https://www.creem.io/product/prod_3l8mMp9ft1Doyf6Vh8Lb1U",
                             "https://payhip.com/b/1bK6a",
-                            "$14.90"):
+                            "$14.90",
+                            "products/complete-business-startup-bundle-2027.html",
+                            "https://www.creem.io/product/prod_6lkPyrFLoN4blOtKujbPeA",
+                            "https://payhip.com/b/z97xt",
+                            "$39.00", "$66.50", "SAVE 41%"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/content-calendar-ad-roas-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_36yYXfY2adqARzMGrcldGA",
@@ -265,6 +274,12 @@ def main() -> int:
         if rel == "products/startup-investor-pitch-deck-2027.html":
             for needle in ("https://www.creem.io/product/prod_3l8mMp9ft1Doyf6Vh8Lb1U",
                             "https://payhip.com/b/1bK6a", "data-buy-link", "$14.90"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/complete-business-startup-bundle-2027.html":
+            for needle in ("https://www.creem.io/product/prod_6lkPyrFLoN4blOtKujbPeA",
+                            "https://payhip.com/b/z97xt", "data-buy-link", "$39.00", "$66.50", "41%",
+                            "bundle-cover-1280x720.png", "bundle-preview-01-whats-inside.png",
+                            "bundle-preview-02-save-41pct.png"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel in ("privacy.html", "terms.html", "refund-policy.html"):
             for needle in ("privacy.html", "terms.html", "refund-policy.html", "Last updated: December 22, 2026"):
@@ -321,7 +336,8 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
+                f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
                 f"https://{DOMAIN}/products/content-calendar-ad-roas-tracker-2027.html",
                 f"https://{DOMAIN}/products/small-business-bookkeeping-tax-tracker-2027.html",
                 f"https://{DOMAIN}/products/payroll-pto-labor-cost-tracker-2027.html",
