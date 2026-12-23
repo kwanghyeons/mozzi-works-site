@@ -14,12 +14,13 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 _cname = ROOT / "CNAME"
-DOMAIN = _cname.read_text(encoding="utf-8").strip() if _cname.is_file() else "getmozziworks.com"
+DOMAIN = _cname.read_text(encoding="utf-8").strip() if _cname.is_file() else "mozzi-works.com"
 SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
     "products/complete-business-startup-bundle-2027.html",
+    "products/quotes-invoices-ar-aging-tracker-2027.html",
     "products/inventory-po-invoice-tracker-2027.html",
     "products/content-calendar-ad-roas-tracker-2027.html",
     "products/small-business-bookkeeping-tax-tracker-2027.html",
@@ -86,6 +87,17 @@ REQUIRED_FILES = [
     "assets/img/bundle-cover-600x600.png",
     "assets/img/bundle-preview-01-whats-inside.png",
     "assets/img/bundle-preview-02-save-41pct.png",
+    "assets/img/qiar-cover-1280x720.png",
+    "assets/img/qiar-cover-600x600.png",
+    "assets/img/qiar-preview-01-whats-inside.png",
+    "assets/img/qiar-preview-02-key-features.png",
+    "assets/img/qiar-preview-03-setup-faq.png",
+    "assets/img/qiar-screen-dashboard.png",
+    "assets/img/qiar-screen-ledger.png",
+    "assets/img/qiar-screen-aging.png",
+    "assets/img/qiar-screen-quote.png",
+    "assets/img/qiar-screen-invoice.png",
+    "assets/img/qiar-screen-ledger-strip.png",
 ]
 
 VOID = {
@@ -242,7 +254,11 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "products/inventory-po-invoice-tracker-2027.html",
+                            "data-buy-link", "6 templates live",
+                            "products/quotes-invoices-ar-aging-tracker-2027.html",
+                            "https://www.creem.io/product/prod_4FCLajXMdC4NHLhCBI7Hnz",
+                            "https://payhip.com/b/i8pya",
+                            "products/inventory-po-invoice-tracker-2027.html",
                             "products/content-calendar-ad-roas-tracker-2027.html",
                             "products/small-business-bookkeeping-tax-tracker-2027.html",
                             "products/payroll-pto-labor-cost-tracker-2027.html",
@@ -274,6 +290,13 @@ def main() -> int:
         if rel == "products/startup-investor-pitch-deck-2027.html":
             for needle in ("https://www.creem.io/product/prod_3l8mMp9ft1Doyf6Vh8Lb1U",
                             "https://payhip.com/b/1bK6a", "data-buy-link", "$14.90"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/quotes-invoices-ar-aging-tracker-2027.html":
+            for needle in ("https://www.creem.io/product/prod_4FCLajXMdC4NHLhCBI7Hnz",
+                            "https://payhip.com/b/i8pya", "data-buy-link", "$12.90", "4,327",
+                            "qiar-cover-1280x720.png", "qiar-preview-01-whats-inside.png",
+                            "qiar-screen-dashboard.png", "qiar-screen-aging.png",
+                            "qiar-screen-quote.png", "qiar-screen-invoice.png"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/complete-business-startup-bundle-2027.html":
             for needle in ("https://www.creem.io/product/prod_6lkPyrFLoN4blOtKujbPeA",
@@ -337,6 +360,7 @@ def main() -> int:
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
     for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
+                f"https://{DOMAIN}/products/quotes-invoices-ar-aging-tracker-2027.html",
                 f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
                 f"https://{DOMAIN}/products/content-calendar-ad-roas-tracker-2027.html",
                 f"https://{DOMAIN}/products/small-business-bookkeeping-tax-tracker-2027.html",
