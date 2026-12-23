@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수수료·마진 계산기 — 크몽·쿠팡·스마트스토어·Gumroad 실수령 비교 (2026)</title>
+<meta name="description" content="판매가와 원가만 넣으면 채널별 실수령액·마진·손익분기가 바로 나옵니다. 목표 마진으로 판매가를 역산하고, 반품률·반품 비용과 내 요율(수수료율)까지 반영해 상품 여러 개를 한 표에서 비교·CSV로 저장하세요. 크몽 21.67%, 쿠팡, 스마트스토어, Gumroad·Etsy·Payoneer 요율 2026년 12월 기준, 회원가입 없이 무료.">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="Alloyll3b0kGniC3OmfjVUhWXDnBsjVYabOi4EPGDkA" />
+<link rel="canonical" href="https://mozzi-works.com/payout/">
+<link rel="alternate" hreflang="ko" href="https://mozzi-works.com/payout/">
+<link rel="alternate" hreflang="en" href="https://mozzi-works.com/payout/en/">
+<link rel="alternate" hreflang="x-default" href="https://mozzi-works.com/payout/">
+<meta name="theme-color" content="#111827">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KoreaPayout by Mozzi Works">
+<meta property="og:title" content="수수료 실수령 계산기 — 크몽·쿠팡·스마트스토어·Gumroad">
+<meta property="og:description" content="같은 5만 원이 채널에 따라 1만 원 넘게 차이납니다. 2026년 12월 확인 요율로 실수령액과 마진을 한 번에 비교하세요.">
+<meta property="og:image" content="https://mozzi-works.com/payout/assets/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/pretendard-ui-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "수수료 실수령 계산기",
+  "alternateName": "Payout & Fee Calculator for Korea and Global Channels",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "isAccessibleForFree": true,
+  "author": { "@type": "Organization", "name": "Mozzi Works", "url": "https://mozzi-works.com/payout/" },
+  "publisher": { "@type": "Organization", "name": "Mozzi Works", "url": "https://mozzi-works.com/payout/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "크몽·쿠팡·스마트스토어·Gumroad·Etsy·Fiverr·PayPal·Payoneer의 실수령액과 마진, 손익분기 판매가를 2026년 12월 확인 요율로 계산합니다. 수입 상품의 도착원가·관세·부가세 계산도 포함합니다.",
+  "featureList": [
+    "채널별 실수령액·마진·마진율 비교",
+    "목표 마진(금액·마진율)으로 필요 판매가 역산",
+    "반품률·반품 1건당 비용 반영(건당 기대 비용)",
+    "내 요율(수수료율) 직접 수정 — 15개 채널",
+    "상품 여러 개를 채널별로 한 표에서 비교·CSV 내보내기",
+    "채널별 실수령 차트와 수수료 구성 막대",
+    "손익분기 판매가와 목표 수익 필요 건수",
+    "가격대별 마진 시뮬레이션",
+    "수입 도착원가·관세·수입 부가세 계산",
+    "주소로 결과 공유, 한/영 전환"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "수수료율은 어디서 확인했나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "각 플랫폼의 공식 도움말 문서를 직접 읽고 2026년 12월 15일 기준으로 확인했습니다. 채널별 출처는 페이지 아래 요율표의 '근거' 칸에 있고, 원문 링크는 저장소의 README에 정리되어 있습니다. 요율이 바뀌면 assets/calc.js의 요율표만 고치면 전체 계산이 따라옵니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "크몽 수수료는 왜 21.67%인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "판매 수수료 16.4%와 결제망 이용료 3.3%, 부가세를 합친 실효 요율입니다. 판매가 70만 원 이하 건에 적용되고, 70만 원을 넘으면 구간 요율이 낮아져 실효 요율도 내려갑니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세 포함 가격으로 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 고객이 실제로 결제하는 부가세 포함 금액을 넣으세요. 부가세 신고 금액은 사업자 형태와 업종에 따라 달라지므로 세무 담당자에게 확인해야 합니다. 수입·마진 탭에서는 부가세를 제외한 매출과 마진을 따로 보여줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "해외 채널의 인출·환전 손실은 정확한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Gumroad는 한국 계좌로 원화가 직접 입금되어 환전 손실이 없습니다(확인). Fiverr·PayPal·Payhip·Ko-fi는 PayPal을 거치며, 표시된 7.5%·3%는 추정치입니다. Etsy는 달러로 리스팅하면 Etsy 환전 수수료가 붙지 않고 Payoneer 인출 손실만 남지만, 보수적으로 2.5%를 넣었습니다(내 요율로 조정 가능). 실제 손실은 인출 금액과 그날 환율에 따라 달라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 저장하거나 공유할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "입력값이 주소(URL)에 담기므로 '링크 복사'로 그대로 공유할 수 있습니다. 값은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다. 'CSV 저장'으로 비교표를 엑셀에서 열 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "목표 마진이 되는 판매가는 어떻게 구하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "'목표 판매가 역산'에서 마진율(%) 또는 건당 마진 금액을 고르면, 원가·내 배송비·건당 광고비를 비용으로 두고 채널마다 목표에 닿는 최저 판매가를 계산합니다. 국내 채널은 100원 단위, 해외 채널은 0.01달러 단위로 올림해 표시합니다. 수수료율이 목표 마진율보다 커서 어떤 가격으로도 맞출 수 없는 채널은 '불가'로 표시합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "상품 여러 개를 비교할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "판매 정산 탭의 '상품 여러 개 비교'에 상품명·판매가·원가·배송비·광고비를 넣어 최대 12개까지 추가할 수 있습니다. 상품마다 15개 채널의 실수령·마진을 같은 요율로 계산해 어떤 채널이 가장 유리한지 보여주고, 'CSV 내보내기'로 상품×채널 전체를 엑셀에서 열 수 있습니다. 비교표는 브라우저에만 저장되며 서버로 전송되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "해외에 팔 때 달러 가격은 얼마로 정해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원하는 원화 마진을 먼저 정하고 역산표의 해외 채널 값을 보세요. Gumroad는 10% + $0.50 + 카드 2.9% + $0.30을 떼고 한국 계좌로 원화가 입금되므로, 같은 마진을 남기려면 PayPal·Fiverr보다 낮은 달러 가격으로도 됩니다. 환율은 입력칸에서 바꿀 수 있고 결과는 즉시 다시 계산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "반품률이나 실제 수수료율이 기본값과 다르면 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "'반품률'과 '반품 1건당 비용'을 넣으면 건당 기대 반품 비용(반품률 × 반품 비용)이 마진·손익분기·목표 판매가 역산에 함께 반영됩니다. 플랫폼에서 실제 적용받는 요율이 다르면 '내 요율(수수료율)로 직접 계산'을 켜고 채널별 요율을 바꾸세요. 해외 채널은 비율 부분만 바뀌고 고정 수수료($0.50 등)는 그대로입니다. 내 요율 설정은 이 브라우저에만 저장되고 공유 링크에는 담기지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <a class="brand" href="./">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2" y="13" width="5.5" height="9" rx="1.4"></rect>
+      <rect x="9.25" y="8" width="5.5" height="14" rx="1.4"></rect>
+      <rect x="16.5" y="2" width="5.5" height="20" rx="1.4"></rect>
+    </svg>
+    <span class="brand-text">
+      <strong data-i18n="brand.name">Mozzi Works</strong>
+      <small data-i18n="brand.tag">KoreaPayout · 수수료·실수령 비교</small>
+    </span>
+  </a>
+  <div class="header-actions">
+    <a class="guide-link" href="guide" data-guide-link data-guide-ko="guide" data-guide-en="en/guide" data-i18n="nav.guide">가이드</a>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn is-active" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-i18n="hero.title">팔면, 얼마가 남을까?</h1>
+    <p class="lead" data-i18n="hero.lead">판매가와 원가만 넣으면 채널별 실수령액과 마진이 바로 나옵니다. 크몽·쿠팡·스마트스토어부터 Gumroad·Etsy·Fiverr·PayPal까지, 2026년 12월에 확인한 요율로 비교합니다. 회원가입 없이 브라우저에서만 계산되고 입력값은 서버로 가지 않습니다.</p>
+    <div class="proof" id="hero-proof" aria-labelledby="proof-kicker">
+      <p class="proof-kicker" id="proof-kicker" data-i18n="hero.proofKicker">같은 50,000원, 채널만 바꾸면 이만큼 남습니다</p>
+      <ul class="proof-list">
+        <li class="proof-item is-best" data-proof="own_store">
+          <span class="proof-name" data-i18n="proof.own_store">자사몰</span>
+          <b class="proof-value" data-proof-value="own_store">48,750<span class="unit" data-i18n="unit.krw">원</span></b>
+        </li>
+        <li class="proof-item" data-proof="coupang">
+          <span class="proof-name" data-i18n="proof.coupang">쿠팡 기본</span>
+          <b class="proof-value" data-proof-value="coupang">45,710<span class="unit" data-i18n="unit.krw">원</span></b>
+        </li>
+        <li class="proof-item is-worst" data-proof="kmong">
+          <span class="proof-name" data-i18n="proof.kmong">크몽</span>
+          <b class="proof-value" data-proof-value="kmong">39,165<span class="unit" data-i18n="unit.krw">원</span></b>
+        </li>
+      </ul>
+      <p class="proof-note"><span data-i18n="hero.proofNote">가장 많이 남는 채널과 가장 적게 남는 채널의 차이</span> <b data-proof-spread>11,763</b><span data-i18n="unit.krw">원</span> <span data-i18n="hero.proofNote2">· 원가·배송비 0원, 요율만 반영</span></p>
+    </div>
+    <ul class="chips">
+      <li data-i18n="hero.badgeUpdated">요율 확인 2026-12-15</li>
+      <li data-i18n="hero.badgeNoLogin">로그인 없음</li>
+      <li data-i18n="hero.badgeFree">무료</li>
+      <li data-i18n="hero.badgeLocal">입력값은 브라우저 밖으로 나가지 않습니다</li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="tool-bar">
+      <div class="tabs" role="tablist" aria-label="계산 종류">
+        <button type="button" role="tab" id="tab-seller" aria-controls="panel-seller" aria-selected="true" class="tab is-active" data-view="seller" data-i18n="tabs.seller">판매 정산</button>
+        <button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" class="tab" data-view="import" data-i18n="tabs.import">수입·마진</button>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-ghost" id="btn-copy" data-i18n="toolbar.copy">링크 복사</button>
+        <button type="button" class="btn btn-ghost" id="btn-csv" data-i18n="toolbar.csv">CSV 저장</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset" data-i18n="toolbar.reset">초기화</button>
+      </div>
+    </div>
+
+    <!-- ── 판매 정산 ─────────────────────────────────────────── -->
+    <div class="panel is-active" id="panel-seller" role="tabpanel" aria-labelledby="tab-seller">
+      <div class="layout">
+        <form class="card inputs" id="form-seller" autocomplete="off" novalidate>
+          <div class="card-head">
+            <h2 data-i18n="seller.formTitle">내 숫자</h2>
+            <p class="hint" data-i18n="seller.formHint">표시된 칸만 채우면 됩니다. 비워 두면 0으로 계산합니다.</p>
+            <p class="hint hint-example" data-example-key="seller.example">예시 값이 들어 있습니다. 내 숫자로 바꿔 보세요.</p>
+          </div>
+
+          <div class="field field-primary">
+            <label for="price" data-i18n="f.price">판매가 (부가세 포함)</label>
+            <div class="input-wrap">
+              <input type="text" id="price" data-key="price" inputmode="numeric" aria-describedby="price-hint" placeholder="50,000">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </div>
+            <p class="hint" id="price-hint" data-i18n="f.price.hint">고객이 실제로 결제하는 금액</p>
+            <div class="presets" id="price-presets" role="group" aria-label="빠른 선택">
+              <button type="button" data-preset="15000">1.5만</button>
+              <button type="button" data-preset="25000">2.5만</button>
+              <button type="button" data-preset="50000">5만</button>
+              <button type="button" data-preset="100000">10만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cost" data-i18n="f.cost">원가</label>
+            <div class="input-wrap">
+              <input type="text" id="cost" data-key="cost" inputmode="numeric" aria-describedby="cost-hint" placeholder="0">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </div>
+            <p class="hint" id="cost-hint" data-i18n="f.cost.hint">재료비·매입가·제작 단가</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ship" data-i18n="f.ship">내가 부담하는 배송비</label>
+              <div class="input-wrap">
+                <input type="text" id="ship" data-key="ship" inputmode="numeric" placeholder="0">
+                <span class="unit" data-i18n="unit.krw">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ad" data-i18n="f.ad">건당 광고비</label>
+              <div class="input-wrap">
+                <input type="text" id="ad" data-key="ad" inputmode="numeric" placeholder="0">
+                <span class="unit" data-i18n="unit.krw">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fx" data-i18n="f.fx">환율 (원/USD)</label>
+              <div class="input-wrap">
+                <input type="text" id="fx" data-key="fx" inputmode="decimal" placeholder="1330">
+                <span class="unit" data-i18n="unit.fx">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="usd">
+                <span data-i18n="f.usd">해외 판매가 (USD)</span>
+                <span class="badge badge-auto" id="usd-auto" data-i18n="f.usd.auto">자동</span>
+              </label>
+              <div class="input-wrap">
+                <input type="text" id="usd" data-key="usd" inputmode="decimal" aria-describedby="usd-hint" placeholder="0.00">
+                <span class="unit">USD</span>
+                <button type="button" class="mini-btn" id="btn-usd-auto" data-i18n-title="f.usd.reset" title="판매가 ÷ 환율로 되돌리기">↺</button>
+              </div>
+              <p class="hint" id="usd-hint" data-i18n="f.usd.hint">비워 두면 판매가를 환율로 나눈 값</p>
+            </div>
+          </div>
+
+          <div class="divider"><span data-i18n="group.goal">목표</span></div>
+
+          <div class="field">
+            <label for="target" data-i18n="f.target">월 목표 순이익</label>
+            <div class="input-wrap">
+              <input type="text" id="target" data-key="target" inputmode="numeric" placeholder="1,000,000">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </div>
+            <p class="hint" data-i18n="f.target.hint">가장 유리한 채널 기준으로 필요한 판매 건수를 계산합니다.</p>
+          </div>
+
+          <div class="divider"><span data-i18n="group.costs">반품·요율</span></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="returnRate" data-i18n="f.returnRate">반품률</label>
+              <div class="input-wrap">
+                <input type="text" id="returnRate" data-key="returnRate" inputmode="decimal" aria-describedby="return-hint" placeholder="0">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="returnCost" data-i18n="f.returnCost">반품 1건당 비용</label>
+              <div class="input-wrap">
+                <input type="text" id="returnCost" data-key="returnCost" inputmode="numeric" aria-describedby="return-hint" placeholder="0">
+                <span class="unit" data-i18n="unit.krw">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="return-hint" data-i18n="f.return.hint">반품률만큼 판매가 되돌려주고, 반품 1건마다 회수·재포장 비용이 든다고 보고 건당 기대 비용(반품률 × 반품 비용)을 마진·손익분기·역산에 넣습니다.</p>
+
+          <label class="check-row" for="useCustomRates">
+            <input type="checkbox" id="useCustomRates">
+            <span data-i18n="f.rates.toggle">내 요율(수수료율)로 직접 계산</span>
+          </label>
+          <p class="hint" data-i18n="f.rates.hint">플랫폼에서 실제 적용받는 요율이 기본값과 다르면 채널별로 바꿔 계산하세요. 해외 채널은 비율 부분만 바뀌고 고정 수수료($0.50 등)는 그대로입니다. 이 설정은 이 브라우저에만 저장되고 공유 링크에는 담기지 않습니다.</p>
+          <div class="rate-grid" id="rate-grid" hidden></div>
+          <button type="button" class="btn btn-ghost rate-reset" id="btn-rates-reset" data-i18n="f.rates.reset" hidden>기본 요율로 되돌리기</button>
+        </form>
+
+        <div class="results">
+          <section class="card summary" id="summary" aria-live="polite"></section>
+          <!-- 결과 영역 CTA: 지금 결과/상황에 맞는 라이브 Gumroad OS. 링크·가격은 2026-12-21 공개 페이지에서 확인. -->
+          <section class="card result-cta" id="result-cta-seller" data-result-cta-band aria-labelledby="result-cta-title-seller">
+            <div class="result-cta-head">
+              <div>
+                <p class="result-cta-kicker" data-i18n="rcta.kicker">이 결과에 맞는 Gumroad OS</p>
+                <h2 class="result-cta-title" id="result-cta-title-seller" data-i18n="rcta.title">결과를 실제 실행으로 옮기기</h2>
+              </div>
+              <p class="result-cta-promo" data-i18n="rcta.promo">FIRSTWEEK30 입력 시 30% 할인 · 12/27까지</p>
+            </div>
+            <div class="result-cta-grid">
+              <a class="result-cta-item" data-result-cta="ecom" data-context="global" href="https://anatomproject.gumroad.com/l/korea-ecommerce-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Global · Gumroad · $49 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">Korea E-Commerce OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.ecom.desc">16개 채널 수수료·부가세·도착원가 12시트 엑셀 + 90일 플레이북</span>
+                <span class="rcta-price"><s>$49</s> <b>$34.30</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="solo" data-context="korea" href="https://anatomproject.gumroad.com/l/korea-solo-founder-revenue-payout-tax-reserve-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Korea · Gumroad · $17 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">Korea Solo-Founder Revenue·Payout·Tax Reserve OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.solo.desc">국내·해외 채널 실효 수취율 + 부가세·종합소득세 예약금 12개월 워크북</span>
+                <span class="rcta-price"><s>$17</s> <b>$11.90</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="sea" data-context="sea" href="https://anatomproject.gumroad.com/l/sea-marketplace-profit-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Southeast Asia · Gumroad · $19 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">SEA Marketplace Profit &amp; Fee OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.sea.desc">Shopee·Lazada·TikTok Shop 8개 마켓 수수료·실수령·최저 판매가 역산</span>
+                <span class="rcta-price"><s>$19</s> <b>$13.30</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="brazil" data-context="brazil" href="https://anatomproject.gumroad.com/l/planilha-margem-mercado-livre-shopee-brasil?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Brazil · Gumroad · $13 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">Planilha Mercado Livre + Shopee Brasil</strong>
+                <span class="rcta-desc" data-i18n="rcta.brazil.desc">Mercado Livre vs Shopee Brasil 수수료·R$ 79 고정비·Simples Nacional (PT-BR)</span>
+                <span class="rcta-price"><s>$13</s> <b>$9.10</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+            </div>
+            <div class="result-cta-foot">
+              <a class="result-cta-guide" href="guide" data-guide-link data-guide-ko="guide" data-guide-en="en/guide" data-i18n="rcta.guide">15개 채널 수수료·정산 심화 가이드 읽기 →</a>
+              <p class="result-cta-fine" data-i18n="rcta.fine">코드 FIRSTWEEK30은 12/27까지 유효합니다. 이 페이지의 계산은 계속 무료입니다.</p>
+            </div>
+          </section>
+          <section class="card chart-card">
+            <div class="card-head">
+              <div class="head-row">
+                <h2 data-i18n="chart.title">채널별로 얼마가 남나</h2>
+                <span class="rate-stamp" data-rate-stamp>요율 기준 2026-12-15</span>
+              </div>
+              <p class="hint" data-i18n="chart.hint">막대는 판매가에서 내게 남는 금액입니다. 회색 부분이 채널과 비용이 가져간 돈입니다.</p>
+            </div>
+            <div class="chart" id="chart" role="img" aria-label=""></div>
+            <div class="split" id="split"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div class="head-row">
+                <h2 data-i18n="list.domestic">국내 채널</h2>
+                <span class="rate-stamp" data-rate-stamp>요율 기준 2026-12-15</span>
+              </div>
+              <p class="hint" data-i18n="list.domestic.hint">결제 금액에서 수수료를 뺀 실수령액입니다.</p>
+            </div>
+            <div class="chan-list" id="list-domestic"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div class="head-row">
+                <h2 data-i18n="list.global">해외 채널 (USD → 원)</h2>
+                <span class="rate-stamp" data-rate-stamp>요율 기준 2026-12-15</span>
+              </div>
+              <p class="hint" data-i18n="list.global.hint">USD로 받아 원화로 인출할 때의 실수령액입니다. 환전·인출 손실은 추정치를 포함합니다.</p>
+            </div>
+            <div class="chan-list" id="list-global"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card reverse" id="reverse-card">
+        <div class="card-head">
+          <h2 data-i18n="rev.title">목표 판매가 역산 — 이만큼 남기려면 얼마에 팔아야 하나</h2>
+          <p class="hint" data-i18n="rev.hint">위에서 넣은 원가·내 배송비·건당 광고비와 반품 기대 비용을 비용으로 두고, 채널마다 목표 마진에 닿는 최저 판매가를 계산합니다. 국내는 100원, 해외는 0.01달러 단위로 올림합니다.</p>
+        </div>
+        <div class="rev-controls">
+          <label for="rmMode" data-i18n="rev.modeLabel">기준</label>
+          <select id="rmMode">
+            <option value="rate" data-i18n="rev.modeRate">마진율(%)</option>
+            <option value="amount" data-i18n="rev.modeAmount">건당 마진(원)</option>
+          </select>
+          <span class="rev-field" id="rev-rate-field">
+            <label for="rmRate" data-i18n="rev.rateLabel">목표 마진율</label>
+            <span class="input-wrap input-wrap-sm">
+              <input type="text" id="rmRate" inputmode="decimal" placeholder="20">
+              <span class="unit">%</span>
+            </span>
+          </span>
+          <span class="rev-field" id="rev-amount-field">
+            <label for="rmAmount" data-i18n="rev.amountLabel">목표 마진</label>
+            <span class="input-wrap input-wrap-sm">
+              <input type="text" id="rmAmount" inputmode="numeric" placeholder="10,000">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </span>
+          </span>
+        </div>
+        <div class="table-wrap">
+          <table class="rev-table" id="rev-table"></table>
+        </div>
+        <p class="aside" id="rev-note"></p>
+      </section>
+
+      <section class="card compare" id="compare-card">
+        <div class="card-head">
+          <h2 data-i18n="cmp.title">상품 여러 개 비교</h2>
+          <p class="hint" data-i18n="cmp.hint">상품을 최대 12개까지 넣고, 같은 요율로 채널별 마진을 한 표에서 비교합니다. 표는 이 브라우저에만 저장됩니다.</p>
+        </div>
+        <div class="cmp-form">
+          <div class="field">
+            <label for="cmpName" data-i18n="cmp.name">상품명</label>
+            <input type="text" id="cmpName" placeholder="예: 무선 마우스" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="cmpPrice" data-i18n="cmp.price">판매가</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpPrice" inputmode="numeric" placeholder="29,900">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="cmpCost" data-i18n="cmp.cost">원가</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpCost" inputmode="numeric" placeholder="12,000">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="cmpShip" data-i18n="cmp.ship">배송비</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpShip" inputmode="numeric" placeholder="3,000">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="cmpAd" data-i18n="cmp.ad">광고비</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpAd" inputmode="numeric" placeholder="0">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </span>
+          </div>
+          <div class="cmp-buttons">
+            <button type="button" class="btn btn-primary" id="btn-cmp-add" data-i18n="cmp.add">표에 추가</button>
+            <button type="button" class="btn btn-ghost" id="btn-cmp-current" data-i18n="cmp.useCurrent">위 입력값 그대로 추가</button>
+            <button type="button" class="btn btn-ghost" id="btn-cmp-csv" data-i18n="cmp.csv">CSV 내보내기</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp-table" id="cmp-table"></table>
+        </div>
+        <p class="aside" id="cmp-note"></p>
+      </section>
+
+      <section class="card scenario" id="scenario-card">
+        <details id="scenario-details" open>
+          <summary>
+            <h2 data-i18n="scen.title">가격대별 마진</h2>
+            <span class="hint" data-i18n="scen.sub">가격을 올리면 어디서 손해가 끝나는지 봅니다.</span>
+          </summary>
+          <div class="scen-controls">
+            <label for="costRate"><span data-i18n="scen.costRate">원가율</span>
+              <span class="input-wrap input-wrap-sm">
+                <input type="text" id="costRate" data-key="costRate" inputmode="decimal" placeholder="30">
+                <span class="unit">%</span>
+              </span>
+            </label>
+            <p class="hint" data-i18n="scen.hint">입력한 원가율로 원가를 계산하고, 배송비·광고비는 반영하지 않습니다(계산 워크북과 같은 가정).</p>
+          </div>
+          <div class="table-wrap">
+            <table class="scen-table" id="scen-table"></table>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- ── 수입·마진 ─────────────────────────────────────────── -->
+    <div class="panel" id="panel-import" role="tabpanel" aria-labelledby="tab-import" hidden>
+      <div class="layout">
+        <form class="card inputs" id="form-import" autocomplete="off" novalidate>
+          <div class="card-head">
+            <h2 data-i18n="imp.formTitle">수입 조건</h2>
+            <p class="hint" data-i18n="imp.formHint">한국에 들어와 파는 상품의 도착원가와 마진을 계산합니다. 관세율은 HS 분류에 따라 다르니 관세사에게 확인하세요.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fob" data-i18n="imp.f.fob">FOB 단가</label>
+              <div class="input-wrap">
+                <input type="text" id="fob" data-key="fob" inputmode="decimal" placeholder="12.00">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="freight" data-i18n="imp.f.freight">운임·보험 (개당)</label>
+              <div class="input-wrap">
+                <input type="text" id="freight" data-key="freight" inputmode="decimal" placeholder="1.20">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="duty" data-i18n="imp.f.duty">관세율</label>
+              <div class="input-wrap">
+                <input type="text" id="duty" data-key="duty" inputmode="decimal" placeholder="8">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="other" data-i18n="imp.f.other">기타 물류비 (개당)</label>
+              <div class="input-wrap">
+                <input type="text" id="other" data-key="other" inputmode="numeric" placeholder="1,500">
+                <span class="unit" data-i18n="unit.krw">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="iprice" data-i18n="imp.f.price">한국 판매가 (부가세 포함)</label>
+            <div class="input-wrap">
+              <input type="text" id="iprice" data-key="iprice" inputmode="numeric" placeholder="39,900">
+              <span class="unit" data-i18n="unit.krw">원</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="vat" data-i18n="imp.f.vat">부가세율</label>
+              <div class="input-wrap">
+                <input type="text" id="vat" data-key="vat" inputmode="decimal" placeholder="10">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="channel" data-i18n="imp.f.channel">판매 채널</label>
+              <select id="channel" data-key="channel"></select>
+            </div>
+          </div>
+        </form>
+
+        <div class="results">
+          <section class="card summary" id="import-summary" aria-live="polite"></section>
+          <!-- 결과 영역 CTA(수입·마진): 판매 정산 결과 카드와 같은 라이브 Gumroad 링크·할인 안내. -->
+          <section class="card result-cta" id="result-cta-import" data-result-cta-band aria-labelledby="result-cta-title-import">
+            <div class="result-cta-head">
+              <div>
+                <p class="result-cta-kicker" data-i18n="rcta.kicker">이 결과에 맞는 Gumroad OS</p>
+                <h2 class="result-cta-title" id="result-cta-title-import" data-i18n="rcta.title">결과를 실제 실행으로 옮기기</h2>
+              </div>
+              <p class="result-cta-promo" data-i18n="rcta.promo">FIRSTWEEK30 입력 시 30% 할인 · 12/27까지</p>
+            </div>
+            <div class="result-cta-grid">
+              <a class="result-cta-item" data-result-cta="ecom" data-context="global" href="https://anatomproject.gumroad.com/l/korea-ecommerce-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Global · Gumroad · $49 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">Korea E-Commerce OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.ecom.desc">16개 채널 수수료·부가세·도착원가 12시트 엑셀 + 90일 플레이북</span>
+                <span class="rcta-price"><s>$49</s> <b>$34.30</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="solo" data-context="korea" href="https://anatomproject.gumroad.com/l/korea-solo-founder-revenue-payout-tax-reserve-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Korea · Gumroad · $17 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">Korea Solo-Founder Revenue·Payout·Tax Reserve OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.solo.desc">국내·해외 채널 실효 수취율 + 부가세·종합소득세 예약금 12개월 워크북</span>
+                <span class="rcta-price"><s>$17</s> <b>$11.90</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="sea" data-context="sea" href="https://anatomproject.gumroad.com/l/sea-marketplace-profit-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Southeast Asia · Gumroad · $19 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">SEA Marketplace Profit &amp; Fee OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.sea.desc">Shopee·Lazada·TikTok Shop 8개 마켓 수수료·실수령·최저 판매가 역산</span>
+                <span class="rcta-price"><s>$19</s> <b>$13.30</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="brazil" data-context="brazil" href="https://anatomproject.gumroad.com/l/planilha-margem-mercado-livre-shopee-brasil?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-ko" rel="noopener">
+                <span class="rcta-meta">Brazil · Gumroad · $13 <span class="rcta-badge" data-i18n="rcta.match">이 결과에 맞음</span></span>
+                <strong class="rcta-name">Planilha Mercado Livre + Shopee Brasil</strong>
+                <span class="rcta-desc" data-i18n="rcta.brazil.desc">Mercado Livre vs Shopee Brasil 수수료·R$ 79 고정비·Simples Nacional (PT-BR)</span>
+                <span class="rcta-price"><s>$13</s> <b>$9.10</b> <em data-i18n="rcta.withCode">FIRSTWEEK30 적용가</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">Gumroad에서 보기 →</span>
+              </a>
+            </div>
+            <div class="result-cta-foot">
+              <a class="result-cta-guide" href="guide" data-guide-link data-guide-ko="guide" data-guide-en="en/guide" data-i18n="rcta.guide">15개 채널 수수료·정산 심화 가이드 읽기 →</a>
+              <p class="result-cta-fine" data-i18n="rcta.fine">코드 FIRSTWEEK30은 12/27까지 유효합니다. 이 페이지의 계산은 계속 무료입니다.</p>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 data-i18n="imp.breakdown">계산 내역</h2>
+              <p class="hint" data-i18n="imp.breakdown.hint">관세는 비용이고, 수입 부가세는 사업자라면 환급받는 돈입니다. 그래서 도착원가에 넣지 않습니다.</p>
+            </div>
+            <dl class="breakdown" id="import-breakdown"></dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA: 상황별 Gumroad OS — 상품 URL이 설정된 카드만 보입니다(app.js의 LINKS). -->
+  <section class="cta-band" id="cta-band" hidden aria-labelledby="cta-title">
+    <h2 id="cta-title" class="cta-title" data-i18n="cta.title">계산기를 실제 실행으로 옮기려면</h2>
+    <p class="cta-lead" data-i18n="cta.lead">선택한 채널에 맞는 OS부터 보여 드립니다.</p>
+    <div class="cta-context">
+      <span class="cta-context-label" data-i18n="cta.contextLabel">내 상황</span>
+      <button type="button" class="cta-chip" data-cta-context="global" aria-pressed="false" data-i18n="cta.ctx.global">글로벌 셀러</button>
+      <button type="button" class="cta-chip" data-cta-context="korea" aria-pressed="false" data-i18n="cta.ctx.korea">한국 1인 사업자</button>
+      <button type="button" class="cta-chip" data-cta-context="sea" aria-pressed="false" data-i18n="cta.ctx.sea">동남아 셀러</button>
+      <button type="button" class="cta-chip" data-cta-context="brazil" aria-pressed="false" data-i18n="cta.ctx.brazil">브라질 셀러</button>
+    </div>
+    <div class="cta-grid">
+      <article class="cta-card" data-cta="ecom" data-context="global" hidden>
+        <p class="cta-kicker">Global · Gumroad · $49</p>
+        <h3>Korea E-Commerce OS</h3>
+        <p class="cta-price">$49</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.ecom.p1">16개 채널 수수료·부가세·도착원가 12시트 엑셀 (수식 수정 가능)</li>
+          <li data-i18n="cta.ecom.p2">120 SKU 단위경제·손익분기 판가·ROAS + 90일 플레이북 21쪽</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="ecom" href="https://anatomproject.gumroad.com/l/korea-ecommerce-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-ko-ecom" rel="noopener" data-i18n="cta.gumroad">Gumroad에서 보기</a>
+      </article>
+
+      <article class="cta-card" data-cta="solo" data-context="korea" hidden>
+        <p class="cta-kicker">Korea · Gumroad · $17</p>
+        <h3>Korea Solo-Founder Revenue·Payout·Tax Reserve OS</h3>
+        <p class="cta-price">$17</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.solo.p1">Gumroad·Fiverr·Etsy·Payoneer·PayPal + 국내 마켓 6개 채널 실효 수취율</li>
+          <li data-i18n="cta.solo.p2">부가세·3.3%·종합소득세 예약금 12개월 워크북 + 12쪽 플레이북</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="solo" href="https://anatomproject.gumroad.com/l/korea-solo-founder-revenue-payout-tax-reserve-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-ko-solo" rel="noopener" data-i18n="cta.gumroad">Gumroad에서 보기</a>
+      </article>
+
+      <article class="cta-card" data-cta="sea" data-context="sea" hidden>
+        <p class="cta-kicker">Southeast Asia · Gumroad · $19</p>
+        <h3>SEA Marketplace Profit &amp; Fee OS</h3>
+        <p class="cta-price">$19</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.sea.p1">Shopee·Lazada·TikTok Shop 8개 마켓 수수료와 실수령</li>
+          <li data-i18n="cta.sea.p2">고정 수수료 환산·필요 주문 수·최저 판매가 역산 + 10쪽 가이드</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="sea" href="https://anatomproject.gumroad.com/l/sea-marketplace-profit-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-ko-sea" rel="noopener" data-i18n="cta.gumroad">Gumroad에서 보기</a>
+      </article>
+
+      <article class="cta-card" data-cta="brazil" data-context="brazil" hidden>
+        <p class="cta-kicker">Brazil · Gumroad · $13</p>
+        <h3>Planilha Mercado Livre + Shopee Brasil</h3>
+        <p class="cta-price">$13</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.brazil.p1">Mercado Livre Clássico·Premium vs Shopee Brasil (PT-BR)</li>
+          <li data-i18n="cta.brazil.p2">R$ 79 고정비·무료배송·Simples Nacional·MEI + 12쪽 가이드</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="brazil" href="https://anatomproject.gumroad.com/l/planilha-margem-mercado-livre-shopee-brasil?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-ko-brazil" rel="noopener" data-i18n="cta.gumroad">Gumroad에서 보기</a>
+      </article>
+
+      <article class="cta-card" data-cta="kit" hidden>
+        <p class="cta-kicker">Global · Gumroad · $29</p>
+        <h3>Korea Market Entry Kit</h3>
+        <p class="cta-price">$29</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.kit.p1">같은 수수료 계산을 엑셀 워크북으로, 요율마다 기준일 표기</li>
+          <li data-i18n="cta.kit.p2">카테고리별 인증·통관 기준선 + 90일 진입 순서 (한/영)</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="kit" href="https://anatomproject.gumroad.com/l/korea-market-entry-kit?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-ko-kit" rel="noopener" data-i18n="cta.gumroad">Gumroad에서 보기</a>
+      </article>
+
+    </div>
+    <p class="cta-free" data-cta="sampler" hidden>
+      <span data-i18n="cta.sampler.lead">무료로 먼저 받아보기:</span>
+      <a data-cta-link="sampler" href="https://anatomproject.gumroad.com/l/korean-business-phrase-sampler?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-ko-sampler" rel="noopener" data-i18n="cta.sampler.link">무료 샘플 PDF ($0)</a>
+    </p>
+    <p class="cta-fine" data-i18n="cta.fine">필요한 것만 고르세요. 이 페이지의 계산은 계속 무료입니다.</p>
+  </section>
+
+  <!-- 가이드(검색 유입용 심화 페이지) — 계산기와 같은 요율표를 쓰는 정적 페이지 -->
+  <section class="guide-band" aria-labelledby="guide-band-title">
+    <div class="guide-band-head">
+      <h2 id="guide-band-title" data-i18n="guide.title">수수료·정산 심화 가이드</h2>
+      <p class="hint" data-i18n="guide.lead">15개 채널의 수수료·정산 시점·부가세 구조를 표로 정리하고, 마진 사례 3가지를 숫자로 따라갑니다. 요율 기준일과 근거도 함께 적었습니다.</p>
+    </div>
+    <ul class="guide-band-list">
+      <li><a href="guide#table13" data-guide-link data-guide-ko="guide#table13" data-guide-en="en/guide#table13" data-i18n="guide.link1">15개 채널 비교표</a></li>
+      <li><a href="guide#cases" data-guide-link data-guide-ko="guide#cases" data-guide-en="en/guide#cases" data-i18n="guide.link2">마진 사례 3가지</a></li>
+      <li><a href="guide#vat" data-guide-link data-guide-ko="guide#vat" data-guide-en="en/guide#landed" data-i18n="guide.link3">부가세·도착원가</a></li>
+    </ul>
+    <a class="btn btn-primary guide-band-cta" href="guide" data-guide-link data-guide-ko="guide" data-guide-en="en/guide" data-i18n="guide.cta">가이드 읽기</a>
+  </section>
+
+  <section class="rates" id="rates">
+    <div class="section-head">
+      <h2 data-i18n="rates.title">요율 근거</h2>
+      <p class="hint" data-i18n="rates.hint">확인 = 플랫폼 공식 문서를 직접 읽고 확인한 값 · 추정 = 계산과 경험에 근거한 예상치. 요율은 바뀌므로 문서에 옮길 때는 기준일을 함께 적으세요.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="rates-table" id="rates-table"></table>
+    </div>
+    <p class="aside" data-i18n="rates.source">기준일 2026-12-15(Etsy는 2026-12-16 추가 확인) · 환율 1 USD = 1,330원(계획 환율). 원문 출처 목록은 저장소 README에 있습니다.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+    <details>
+      <summary data-i18n="faq.q1">수수료율은 어디서 확인했나요?</summary>
+      <p data-i18n="faq.a1">각 플랫폼의 공식 도움말 문서를 직접 읽고 2026년 12월 15일 기준으로 확인했습니다. 채널별 출처는 위 요율표의 '근거' 칸에 있고, 원문 링크는 저장소 README에 정리했습니다. 요율이 바뀌면 assets/calc.js의 요율표만 고치면 전체 계산이 따라옵니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q2">크몽 수수료는 왜 21.67%인가요?</summary>
+      <p data-i18n="faq.a2">판매 수수료 16.4%와 결제망 이용료 3.3%, 부가세를 합친 실효 요율입니다. 판매가 70만 원 이하 건에 적용되고, 70만 원을 넘으면 구간 요율이 낮아져 실효 요율도 내려갑니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q3">부가세 포함 가격으로 넣어야 하나요?</summary>
+      <p data-i18n="faq.a3">네. 고객이 실제로 결제하는 부가세 포함 금액을 넣으세요. 부가세 신고 금액은 사업자 형태와 업종에 따라 달라지므로 세무 담당자에게 확인해야 합니다. 수입·마진 탭에서는 부가세를 제외한 매출과 마진을 따로 보여줍니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q4">해외 채널의 인출·환전 손실은 정확한가요?</summary>
+      <p data-i18n="faq.a4">Gumroad는 한국 계좌로 원화가 직접 입금되어 환전 손실이 없습니다(확인). Fiverr·PayPal·Payhip·Ko-fi는 PayPal을 거치며, 표시된 7.5%·3%는 추정치입니다. Etsy는 달러로 리스팅하면 Etsy 환전 수수료가 붙지 않고 Payoneer 인출 손실만 남지만, 보수적으로 2.5%를 넣었습니다(내 요율로 조정 가능). 실제 손실은 인출 금액과 그날 환율에 따라 달라집니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q5">계산 결과를 저장하거나 공유할 수 있나요?</summary>
+      <p data-i18n="faq.a5">입력값이 주소(URL)에 담기므로 '링크 복사'로 그대로 공유할 수 있습니다. 값은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다. 'CSV 저장'으로 비교표를 엑셀에서 열 수 있습니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q6">목표 마진이 되는 판매가는 어떻게 구하나요?</summary>
+      <p data-i18n="faq.a6">'목표 판매가 역산'에서 마진율(%) 또는 건당 마진 금액을 고르면, 원가·내 배송비·건당 광고비를 비용으로 두고 채널마다 목표에 닿는 최저 판매가를 계산합니다. 국내 채널은 100원 단위, 해외 채널은 0.01달러 단위로 올림해 표시합니다. 수수료율이 목표 마진율보다 커서 어떤 가격으로도 맞출 수 없는 채널은 '불가'로 표시합니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q7">상품 여러 개를 비교할 수 있나요?</summary>
+      <p data-i18n="faq.a7">판매 정산 탭의 '상품 여러 개 비교'에 상품명·판매가·원가·배송비·광고비를 넣어 최대 12개까지 추가할 수 있습니다. 상품마다 15개 채널의 실수령·마진을 같은 요율로 계산해 어떤 채널이 가장 유리한지 보여주고, 'CSV 내보내기'로 상품×채널 전체를 엑셀에서 열 수 있습니다. 비교표는 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q8">해외에 팔 때 달러 가격은 얼마로 정해야 하나요?</summary>
+      <p data-i18n="faq.a8">원하는 원화 마진을 먼저 정하고 역산표의 해외 채널 값을 보세요. Gumroad는 10% + $0.50 + 카드 2.9% + $0.30을 떼고 한국 계좌로 원화가 입금되므로, 같은 마진을 남기려면 PayPal·Fiverr보다 낮은 달러 가격으로도 됩니다. 환율은 입력칸에서 바꿀 수 있고 결과는 즉시 다시 계산됩니다.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q9">반품률이나 실제 수수료율이 기본값과 다르면 어떻게 하나요?</summary>
+      <p data-i18n="faq.a9">'반품률'과 '반품 1건당 비용'을 넣으면 건당 기대 반품 비용(반품률 × 반품 비용)이 마진·손익분기·목표 판매가 역산에 함께 반영됩니다. 플랫폼에서 실제 적용받는 요율이 다르면 '내 요율(수수료율)로 직접 계산'을 켜고 채널별 요율을 바꾸세요. 해외 채널은 비율 부분만 바뀌고 고정 수수료($0.50 등)는 그대로입니다. 내 요율 설정은 이 브라우저에만 저장되고 공유 링크에는 담기지 않습니다.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="footer.line1">요율 기준일 2026-12-15. 이 계산기는 참고용이며 세무·회계 판단을 대신하지 않습니다.</p>
+  <p data-i18n="footer.line2">AI 도구로 초안을 만들고 직접 검수·검산했습니다. 입력값은 저장되지 않습니다.</p>
+  <p class="footer-disclaimer" data-i18n="footer.disclaimer">KoreaPayout은 Mozzi Works가 운영하는 독립 계산기이며, Etsy, Shopify, Amazon, Gumroad, Payoneer, PayPal, Stripe, Kmong과 제휴·보증·후원 관계가 없습니다. 모든 상표는 각 소유자의 권리입니다.</p>
+  <p class="footer-operator"><span data-i18n="footer.operator">운영자: Mozzi Works (Kwanghyeon Baek)</span> · <span data-i18n="footer.contact">문의:</span> <!--email_off--><a href="mailto:biz@koreapayout.com">biz@koreapayout.com</a><!--/email_off--></p>
+  <p class="footer-links"><a href="privacy" data-guide-link data-guide-ko="privacy" data-guide-en="en/privacy" data-i18n="footer.privacy">개인정보처리방침</a> · <a href="terms" data-guide-link data-guide-ko="terms" data-guide-en="en/terms" data-i18n="footer.terms">이용약관</a></p>
+</footer>
+
+<div class="sticky-sum" id="sticky-sum" hidden aria-hidden="true">
+  <div class="sticky-main">
+    <span class="sticky-label" id="sticky-label" data-i18n="sum.label">가장 많이 남는 채널</span>
+    <b class="sticky-value" id="sticky-value">—</b>
+  </div>
+  <div class="sticky-meta">
+    <span class="sticky-delta" id="sticky-delta">—</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/calc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

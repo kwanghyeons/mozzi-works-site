@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mozzi-works.com/sitemap.xml
+Sitemap: https://mozzi-works.com/payout/sitemap.xml

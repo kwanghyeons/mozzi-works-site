@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee &amp; Margin Calculator — Kmong, Coupang, Naver, Gumroad (2026)</title>
+<meta name="description" content="Enter a price and a cost to get net payout, margin and break-even for every channel — Kmong, Coupang, Naver, Gumroad, Etsy, Fiverr, PayPal — with your return rate, return cost and own fee rates applied. Reverse the price that hits your target margin, compare 12 products, export CSV. Rates checked December 2026, free.">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="Alloyll3b0kGniC3OmfjVUhWXDnBsjVYabOi4EPGDkA" />
+<link rel="canonical" href="https://mozzi-works.com/payout/en/">
+<link rel="alternate" hreflang="ko" href="https://mozzi-works.com/payout/">
+<link rel="alternate" hreflang="en" href="https://mozzi-works.com/payout/en/">
+<link rel="alternate" hreflang="x-default" href="https://mozzi-works.com/payout/">
+<meta name="theme-color" content="#111827">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KoreaPayout by Mozzi Works">
+<meta property="og:title" content="Fee &amp; Margin Calculator — Kmong, Coupang, Naver, Gumroad">
+<meta property="og:description" content="The same ₩50,000 leaves up to ₩11,763 more in one channel than another. Compare net payout, margin and break-even across 15 channels with rates checked December 2026.">
+<meta property="og:image" content="https://mozzi-works.com/payout/assets/og.png">
+<meta property="og:url" content="https://mozzi-works.com/payout/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/pretendard-ui-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Payout & Fee Calculator",
+  "alternateName": "수수료 실수령 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Organization",
+    "name": "Mozzi Works",
+    "url": "https://mozzi-works.com/payout/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mozzi Works",
+    "url": "https://mozzi-works.com/payout/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "Calculate net payout, margin and break-even for Kmong, Coupang, Naver Smart Store, Gumroad, Etsy, Fiverr, PayPal, Payoneer and other Korean and global channels with rates checked in December 2026. Includes import landed cost, duty and VAT.",
+  "featureList": [
+    "Net payout, margin and margin rate by channel",
+    "Reverse the price that hits a target margin (% or amount)",
+    "Return rate and cost per return (expected cost per sale)",
+    "Edit your own fee rates — 15 channels",
+    "Compare several products per channel in one table and export CSV",
+    "Payout chart and fee breakdown bar per channel",
+    "Break-even price and orders needed to hit a monthly profit goal",
+    "Margin simulation across price points",
+    "Import landed cost, duty and import VAT",
+    "Share results by URL; Korean / English switch"
+  ],
+  "url": "https://mozzi-works.com/payout/en/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where do the rates come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each rate was read in the platform's own documentation and checked on 15 December 2026. The per-channel source is in the 'Source' column of the table above, and the links are listed in the repository README. When a rate changes, editing the table in assets/calc.js updates every calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Kmong 21.67%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the effective rate: 16.4% sales fee + 3.3% payment-network fee + VAT, for orders up to 700,000 KRW. Above that threshold the tier rate drops, so the effective rate does too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I enter the price with VAT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the amount the customer actually pays, VAT included. How VAT is reported depends on your business type, so confirm the filing amount with a tax professional. The Import & margin tab separates revenue before VAT from the margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the withdrawal and FX losses exact?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gumroad pays KRW directly to a Korean account, so there is no conversion loss (checked). Fiverr, PayPal, Payhip and Ko-fi route money through PayPal, and the 7.5% and 3% shown are estimates. Etsy charges no conversion fee on USD listings, so only the Payoneer withdrawal loss applies; 2.5% is kept as a conservative figure you can override. The real loss depends on the withdrawal amount and that day's rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save or share the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your inputs live in the URL, so 'Copy link' shares the exact same view. Everything is calculated in your browser and nothing is sent to a server. 'Download CSV' saves the comparison table for Excel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the price that hits my target margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In 'Target price', choose a margin rate or a margin amount per unit. Your cost, shipping and per-order ads are treated as costs, and each channel shows the lowest price that reaches the target: rounded up to ₩100 for domestic channels and to $0.01 for global ones. A channel whose fee is larger than your target margin is marked 'Not possible'."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare several products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up to 12 products with name, price, cost, shipping and ad spend in 'Compare several products'. Every product is calculated against all 15 channels with the same rate table, so you can see which channel is best for each, and 'Export CSV' gives you the full product × channel table for Excel. The list is stored in your browser only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What dollar price should I set for selling abroad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose the margin you want in KRW first, then read the global rows of the target-price table. Gumroad takes 10% + $0.50 + card 2.9% + $0.30 and pays KRW into a Korean bank, so it needs a lower dollar price than PayPal or Fiverr to leave you the same margin. Change the FX rate in the form and everything recalculates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my return rate or my real fee rates differ from the defaults?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter a return rate and a cost per return, and the expected cost per sale (rate × cost) is applied to margin, break-even and the target-price table. If you pay a different rate on a channel, tick 'Calculate with my own fee rates' and edit that channel: on global channels only the percentage part changes and the fixed fees stay. Your rate settings are stored in this browser only and are not carried in a shared link."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="./">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2" y="13" width="5.5" height="9" rx="1.4"></rect>
+      <rect x="9.25" y="8" width="5.5" height="14" rx="1.4"></rect>
+      <rect x="16.5" y="2" width="5.5" height="20" rx="1.4"></rect>
+    </svg>
+    <span class="brand-text">
+      <strong data-i18n="brand.name">Mozzi Works</strong>
+      <small data-i18n="brand.tag">KoreaPayout · Fees &amp; net payout</small>
+    </span>
+  </a>
+  <div class="header-actions">
+    <a class="guide-link" href="./guide" data-guide-link data-guide-ko="../guide" data-guide-en="./guide" data-i18n="nav.guide">Guide</a>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" class="lang-btn is-active" data-lang="en" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-i18n="hero.title">What actually lands in your account?</h1>
+    <p class="lead" data-i18n="hero.lead">Enter a price and a cost. Get net payout, margin and break-even for every channel — Kmong, Coupang and Naver Smart Store in Korea; Gumroad, Etsy, Fiverr, PayPal, Payhip and Ko-fi abroad — using rates checked in December 2026. No sign-up: the math runs in your browser and nothing is sent to a server.</p>
+    <div class="proof" id="hero-proof" aria-labelledby="proof-kicker">
+      <p class="proof-kicker" id="proof-kicker" data-i18n="hero.proofKicker">The same ₩50,000 — here is what each channel leaves you</p>
+      <ul class="proof-list">
+        <li class="proof-item is-best" data-proof="own_store">
+          <span class="proof-name" data-i18n="proof.own_store">Own store</span>
+          <b class="proof-value" data-proof-value="own_store">48,750<span class="unit" data-i18n="unit.krw">KRW</span></b>
+        </li>
+        <li class="proof-item" data-proof="coupang">
+          <span class="proof-name" data-i18n="proof.coupang">Coupang base</span>
+          <b class="proof-value" data-proof-value="coupang">45,710<span class="unit" data-i18n="unit.krw">KRW</span></b>
+        </li>
+        <li class="proof-item is-worst" data-proof="kmong">
+          <span class="proof-name" data-i18n="proof.kmong">Kmong</span>
+          <b class="proof-value" data-proof-value="kmong">39,165<span class="unit" data-i18n="unit.krw">KRW</span></b>
+        </li>
+      </ul>
+      <p class="proof-note"><span data-i18n="hero.proofNote">The gap between the best and the worst channel:</span> <b data-proof-spread>11,763</b><span data-i18n="unit.krw">KRW</span> <span data-i18n="hero.proofNote2">· zero cost and shipping, fee rates only</span></p>
+    </div>
+    <ul class="chips">
+      <li data-i18n="hero.badgeUpdated">Rates checked 15 Dec 2026</li>
+      <li data-i18n="hero.badgeNoLogin">No sign-up</li>
+      <li data-i18n="hero.badgeFree">Free</li>
+      <li data-i18n="hero.badgeLocal">Your inputs never leave the browser</li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="tool-bar">
+      <div class="tabs" role="tablist" aria-label="Calculation type">
+        <button type="button" role="tab" id="tab-seller" aria-controls="panel-seller" aria-selected="true" class="tab is-active" data-view="seller" data-i18n="tabs.seller">Seller payout</button>
+        <button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" class="tab" data-view="import" data-i18n="tabs.import">Import &amp; margin</button>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-ghost" id="btn-copy" data-i18n="toolbar.copy">Copy link</button>
+        <button type="button" class="btn btn-ghost" id="btn-csv" data-i18n="toolbar.csv">Download CSV</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset" data-i18n="toolbar.reset">Reset</button>
+      </div>
+    </div>
+
+    <!-- ── 판매 정산 ─────────────────────────────────────────── -->
+    <div class="panel is-active" id="panel-seller" role="tabpanel" aria-labelledby="tab-seller">
+      <div class="layout">
+        <form class="card inputs" id="form-seller" autocomplete="off" novalidate>
+          <div class="card-head">
+            <h2 data-i18n="seller.formTitle">Your numbers</h2>
+            <p class="hint" data-i18n="seller.formHint">Fill the highlighted fields. Anything left empty counts as zero.</p>
+            <p class="hint hint-example" data-example-key="seller.example">These are example numbers. Replace them with yours.</p>
+          </div>
+
+          <div class="field field-primary">
+            <label for="price" data-i18n="f.price">Selling price (VAT included)</label>
+            <div class="input-wrap">
+              <input type="text" id="price" data-key="price" inputmode="numeric" aria-describedby="price-hint" placeholder="50,000">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </div>
+            <p class="hint" id="price-hint" data-i18n="f.price.hint">What the customer actually pays</p>
+            <div class="presets" id="price-presets" role="group" aria-label="Quick picks">
+              <button type="button" data-preset="15000">15k</button>
+              <button type="button" data-preset="25000">25k</button>
+              <button type="button" data-preset="50000">50k</button>
+              <button type="button" data-preset="100000">100k</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cost" data-i18n="f.cost">Cost of goods</label>
+            <div class="input-wrap">
+              <input type="text" id="cost" data-key="cost" inputmode="numeric" aria-describedby="cost-hint" placeholder="0">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </div>
+            <p class="hint" id="cost-hint" data-i18n="f.cost.hint">Materials, purchase price or production cost</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ship" data-i18n="f.ship">Shipping you pay</label>
+              <div class="input-wrap">
+                <input type="text" id="ship" data-key="ship" inputmode="numeric" placeholder="0">
+                <span class="unit" data-i18n="unit.krw">KRW</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ad" data-i18n="f.ad">Ad spend per order</label>
+              <div class="input-wrap">
+                <input type="text" id="ad" data-key="ad" inputmode="numeric" placeholder="0">
+                <span class="unit" data-i18n="unit.krw">KRW</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fx" data-i18n="f.fx">FX rate (KRW per USD)</label>
+              <div class="input-wrap">
+                <input type="text" id="fx" data-key="fx" inputmode="decimal" placeholder="1330">
+                <span class="unit" data-i18n="unit.fx">KRW</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="usd">
+                <span data-i18n="f.usd">Price abroad (USD)</span>
+                <span class="badge badge-auto" id="usd-auto" data-i18n="f.usd.auto">auto</span>
+              </label>
+              <div class="input-wrap">
+                <input type="text" id="usd" data-key="usd" inputmode="decimal" aria-describedby="usd-hint" placeholder="0.00">
+                <span class="unit">USD</span>
+                <button type="button" class="mini-btn" id="btn-usd-auto" data-i18n-title="Reset to price ÷ FX rate" title="Reset to price ÷ FX rate">↺</button>
+              </div>
+              <p class="hint" id="usd-hint" data-i18n="f.usd.hint">Left empty, this is the price divided by the FX rate</p>
+            </div>
+          </div>
+
+          <div class="divider"><span data-i18n="group.goal">Target</span></div>
+
+          <div class="field">
+            <label for="target" data-i18n="f.target">Monthly profit target</label>
+            <div class="input-wrap">
+              <input type="text" id="target" data-key="target" inputmode="numeric" placeholder="1,000,000">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </div>
+            <p class="hint" data-i18n="f.target.hint">Orders needed are calculated for your best-performing channel.</p>
+          </div>
+
+          <div class="divider"><span data-i18n="group.costs">Returns &amp; rates</span></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="returnRate" data-i18n="f.returnRate">Return rate</label>
+              <div class="input-wrap">
+                <input type="text" id="returnRate" data-key="returnRate" inputmode="decimal" aria-describedby="return-hint" placeholder="0">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="returnCost" data-i18n="f.returnCost">Cost per return</label>
+              <div class="input-wrap">
+                <input type="text" id="returnCost" data-key="returnCost" inputmode="numeric" aria-describedby="return-hint" placeholder="0">
+                <span class="unit" data-i18n="unit.krw">KRW</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="return-hint" data-i18n="f.return.hint">Assumes that share of orders comes back and each return costs you the amount you enter. The expected cost per sale (rate × cost) goes into margin, break-even and the target-price table.</p>
+
+          <label class="check-row" for="useCustomRates">
+            <input type="checkbox" id="useCustomRates">
+            <span data-i18n="f.rates.toggle">Calculate with my own fee rates</span>
+          </label>
+          <p class="hint" data-i18n="f.rates.hint">Override the rate you actually pay on each channel. On global channels only the percentage part changes; fixed fees ($0.50 etc.) stay. Saved in this browser only — not in a shared link.</p>
+          <div class="rate-grid" id="rate-grid" hidden></div>
+          <button type="button" class="btn btn-ghost rate-reset" id="btn-rates-reset" data-i18n="f.rates.reset" hidden>Reset to default rates</button>
+        </form>
+
+        <div class="results">
+          <section class="card summary" id="summary" aria-live="polite"></section>
+          <!-- 결과 영역 CTA: 지금 결과/상황에 맞는 라이브 Gumroad OS. 링크·가격은 2026-12-21 공개 페이지에서 확인. -->
+          <section class="card result-cta" id="result-cta-seller" data-result-cta-band aria-labelledby="result-cta-title-seller">
+            <div class="result-cta-head">
+              <div>
+                <p class="result-cta-kicker" data-i18n="rcta.kicker">Gumroad OS for this result</p>
+                <h2 class="result-cta-title" id="result-cta-title-seller" data-i18n="rcta.title">Turn this result into action</h2>
+              </div>
+              <p class="result-cta-promo" data-i18n="rcta.promo">30% off with FIRSTWEEK30 · until Dec 27</p>
+            </div>
+            <div class="result-cta-grid">
+              <a class="result-cta-item" data-result-cta="ecom" data-context="global" href="https://anatomproject.gumroad.com/l/korea-ecommerce-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Global · Gumroad · $49 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">Korea E-Commerce OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.ecom.desc">16 channels, VAT and landed cost in a 12-sheet workbook + 90-day playbook</span>
+                <span class="rcta-price"><s>$49</s> <b>$34.30</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="solo" data-context="korea" href="https://anatomproject.gumroad.com/l/korea-solo-founder-revenue-payout-tax-reserve-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Korea · Gumroad · $17 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">Korea Solo-Founder Revenue·Payout·Tax Reserve OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.solo.desc">Effective take-home rates + a 12-month VAT and income-tax reserve workbook</span>
+                <span class="rcta-price"><s>$17</s> <b>$11.90</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="sea" data-context="sea" href="https://anatomproject.gumroad.com/l/sea-marketplace-profit-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Southeast Asia · Gumroad · $19 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">SEA Marketplace Profit &amp; Fee OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.sea.desc">Shopee, Lazada and TikTok Shop: 8 markets, fees, net payout and minimum price</span>
+                <span class="rcta-price"><s>$19</s> <b>$13.30</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="brazil" data-context="brazil" href="https://anatomproject.gumroad.com/l/planilha-margem-mercado-livre-shopee-brasil?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Brazil · Gumroad · $13 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">Planilha Mercado Livre + Shopee Brasil</strong>
+                <span class="rcta-desc" data-i18n="rcta.brazil.desc">Mercado Livre vs Shopee Brasil fees, the R$ 79 band and Simples Nacional (PT-BR)</span>
+                <span class="rcta-price"><s>$13</s> <b>$9.10</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+            </div>
+            <div class="result-cta-foot">
+              <a class="result-cta-guide" href="./guide" data-guide-link data-guide-ko="../guide" data-guide-en="./guide" data-i18n="rcta.guide">Read the 15-channel fee &amp; settlement guide →</a>
+              <p class="result-cta-fine" data-i18n="rcta.fine">The FIRSTWEEK30 code is valid until Dec 27. The calculator stays free.</p>
+            </div>
+          </section>
+          <section class="card chart-card">
+            <div class="card-head">
+              <div class="head-row">
+                <h2 data-i18n="chart.title">What you keep, channel by channel</h2>
+                <span class="rate-stamp" data-rate-stamp>Rates as of 2026-12-15</span>
+              </div>
+              <p class="hint" data-i18n="chart.hint">Each bar is what lands with you out of the selling price. The grey part is what the channel and your costs took.</p>
+            </div>
+            <div class="chart" id="chart" role="img" aria-label=""></div>
+            <div class="split" id="split"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div class="head-row">
+                <h2 data-i18n="list.domestic">Domestic channels</h2>
+                <span class="rate-stamp" data-rate-stamp>Rates as of 2026-12-15</span>
+              </div>
+              <p class="hint" data-i18n="list.domestic.hint">Net payout after the platform&#x27;s fee.</p>
+            </div>
+            <div class="chan-list" id="list-domestic"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div class="head-row">
+                <h2 data-i18n="list.global">Global channels (USD → KRW)</h2>
+                <span class="rate-stamp" data-rate-stamp>Rates as of 2026-12-15</span>
+              </div>
+              <p class="hint" data-i18n="list.global.hint">Net payout when you collect in USD and withdraw to a Korean account. Withdrawal and FX losses are estimates where marked.</p>
+            </div>
+            <div class="chan-list" id="list-global"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card reverse" id="reverse-card">
+        <div class="card-head">
+          <h2 data-i18n="rev.title">Target price — what to charge to keep this much</h2>
+          <p class="hint" data-i18n="rev.hint">Your cost, shipping, per-order ad spend and expected return cost above are treated as costs. For each channel this shows the lowest price that still hits your target margin. Domestic prices round up to ₩100, global ones to $0.01.</p>
+        </div>
+        <div class="rev-controls">
+          <label for="rmMode" data-i18n="rev.modeLabel">Target as</label>
+          <select id="rmMode">
+            <option value="rate" data-i18n="rev.modeRate">Margin rate (%)</option>
+            <option value="amount" data-i18n="rev.modeAmount">Margin per unit (KRW)</option>
+          </select>
+          <span class="rev-field" id="rev-rate-field">
+            <label for="rmRate" data-i18n="rev.rateLabel">Target margin rate</label>
+            <span class="input-wrap input-wrap-sm">
+              <input type="text" id="rmRate" inputmode="decimal" placeholder="20">
+              <span class="unit">%</span>
+            </span>
+          </span>
+          <span class="rev-field" id="rev-amount-field">
+            <label for="rmAmount" data-i18n="rev.amountLabel">Target margin</label>
+            <span class="input-wrap input-wrap-sm">
+              <input type="text" id="rmAmount" inputmode="numeric" placeholder="10,000">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </span>
+          </span>
+        </div>
+        <div class="table-wrap">
+          <table class="rev-table" id="rev-table"></table>
+        </div>
+        <p class="aside" id="rev-note"></p>
+      </section>
+
+      <section class="card compare" id="compare-card">
+        <div class="card-head">
+          <h2 data-i18n="cmp.title">Compare several products</h2>
+          <p class="hint" data-i18n="cmp.hint">Add up to 12 products and compare their margin on every channel with the same rate table. The list is stored in this browser only.</p>
+        </div>
+        <div class="cmp-form">
+          <div class="field">
+            <label for="cmpName" data-i18n="cmp.name">Product</label>
+            <input type="text" id="cmpName" placeholder="e.g. Wireless mouse" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="cmpPrice" data-i18n="cmp.price">Price</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpPrice" inputmode="numeric" placeholder="29,900">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="cmpCost" data-i18n="cmp.cost">Cost</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpCost" inputmode="numeric" placeholder="12,000">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="cmpShip" data-i18n="cmp.ship">Shipping</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpShip" inputmode="numeric" placeholder="3,000">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </span>
+          </div>
+          <div class="field">
+            <label for="cmpAd" data-i18n="cmp.ad">Ads</label>
+            <span class="input-wrap">
+              <input type="text" id="cmpAd" inputmode="numeric" placeholder="0">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </span>
+          </div>
+          <div class="cmp-buttons">
+            <button type="button" class="btn btn-primary" id="btn-cmp-add" data-i18n="cmp.add">Add to table</button>
+            <button type="button" class="btn btn-ghost" id="btn-cmp-current" data-i18n="cmp.useCurrent">Add the numbers above</button>
+            <button type="button" class="btn btn-ghost" id="btn-cmp-csv" data-i18n="cmp.csv">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp-table" id="cmp-table"></table>
+        </div>
+        <p class="aside" id="cmp-note"></p>
+      </section>
+
+      <section class="card scenario" id="scenario-card">
+        <details id="scenario-details" open>
+          <summary>
+            <h2 data-i18n="scen.title">Margin by price point</h2>
+            <span class="hint" data-i18n="scen.sub">See where a higher price stops losing money.</span>
+          </summary>
+          <div class="scen-controls">
+            <label for="costRate"><span data-i18n="scen.costRate">Cost ratio</span>
+              <span class="input-wrap input-wrap-sm">
+                <input type="text" id="costRate" data-key="costRate" inputmode="decimal" placeholder="30">
+                <span class="unit">%</span>
+              </span>
+            </label>
+            <p class="hint" data-i18n="scen.hint">Cost is calculated at this ratio of the price. Shipping and ad spend are excluded — the same assumption as the workbook.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="scen-table" id="scen-table"></table>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- ── 수입·마진 ─────────────────────────────────────────── -->
+    <div class="panel" id="panel-import" role="tabpanel" aria-labelledby="tab-import" hidden>
+      <div class="layout">
+        <form class="card inputs" id="form-import" autocomplete="off" novalidate>
+          <div class="card-head">
+            <h2 data-i18n="imp.formTitle">Import terms</h2>
+            <p class="hint" data-i18n="imp.formHint">Landed cost and margin for a product you import and sell in Korea. Duty depends on the HS classification — confirm it with a customs broker.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fob" data-i18n="imp.f.fob">FOB price</label>
+              <div class="input-wrap">
+                <input type="text" id="fob" data-key="fob" inputmode="decimal" placeholder="12.00">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="freight" data-i18n="imp.f.freight">Freight &amp; insurance (per unit)</label>
+              <div class="input-wrap">
+                <input type="text" id="freight" data-key="freight" inputmode="decimal" placeholder="1.20">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="duty" data-i18n="imp.f.duty">Duty rate</label>
+              <div class="input-wrap">
+                <input type="text" id="duty" data-key="duty" inputmode="decimal" placeholder="8">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="other" data-i18n="imp.f.other">Other landed costs (per unit)</label>
+              <div class="input-wrap">
+                <input type="text" id="other" data-key="other" inputmode="numeric" placeholder="1,500">
+                <span class="unit" data-i18n="unit.krw">KRW</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="iprice" data-i18n="imp.f.price">Korean selling price (VAT incl.)</label>
+            <div class="input-wrap">
+              <input type="text" id="iprice" data-key="iprice" inputmode="numeric" placeholder="39,900">
+              <span class="unit" data-i18n="unit.krw">KRW</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="vat" data-i18n="imp.f.vat">VAT rate</label>
+              <div class="input-wrap">
+                <input type="text" id="vat" data-key="vat" inputmode="decimal" placeholder="10">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="channel" data-i18n="imp.f.channel">Channel</label>
+              <select id="channel" data-key="channel"></select>
+            </div>
+          </div>
+        </form>
+
+        <div class="results">
+          <section class="card summary" id="import-summary" aria-live="polite"></section>
+          <!-- 결과 영역 CTA(수입·마진): 판매 정산 결과 카드와 같은 라이브 Gumroad 링크·할인 안내. -->
+          <section class="card result-cta" id="result-cta-import" data-result-cta-band aria-labelledby="result-cta-title-import">
+            <div class="result-cta-head">
+              <div>
+                <p class="result-cta-kicker" data-i18n="rcta.kicker">Gumroad OS for this result</p>
+                <h2 class="result-cta-title" id="result-cta-title-import" data-i18n="rcta.title">Turn this result into action</h2>
+              </div>
+              <p class="result-cta-promo" data-i18n="rcta.promo">30% off with FIRSTWEEK30 · until Dec 27</p>
+            </div>
+            <div class="result-cta-grid">
+              <a class="result-cta-item" data-result-cta="ecom" data-context="global" href="https://anatomproject.gumroad.com/l/korea-ecommerce-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Global · Gumroad · $49 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">Korea E-Commerce OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.ecom.desc">16 channels, VAT and landed cost in a 12-sheet workbook + 90-day playbook</span>
+                <span class="rcta-price"><s>$49</s> <b>$34.30</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="solo" data-context="korea" href="https://anatomproject.gumroad.com/l/korea-solo-founder-revenue-payout-tax-reserve-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Korea · Gumroad · $17 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">Korea Solo-Founder Revenue·Payout·Tax Reserve OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.solo.desc">Effective take-home rates + a 12-month VAT and income-tax reserve workbook</span>
+                <span class="rcta-price"><s>$17</s> <b>$11.90</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="sea" data-context="sea" href="https://anatomproject.gumroad.com/l/sea-marketplace-profit-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Southeast Asia · Gumroad · $19 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">SEA Marketplace Profit &amp; Fee OS</strong>
+                <span class="rcta-desc" data-i18n="rcta.sea.desc">Shopee, Lazada and TikTok Shop: 8 markets, fees, net payout and minimum price</span>
+                <span class="rcta-price"><s>$19</s> <b>$13.30</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+              <a class="result-cta-item" data-result-cta="brazil" data-context="brazil" href="https://anatomproject.gumroad.com/l/planilha-margem-mercado-livre-shopee-brasil?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=result-en" rel="noopener">
+                <span class="rcta-meta">Brazil · Gumroad · $13 <span class="rcta-badge" data-i18n="rcta.match">Matches this result</span></span>
+                <strong class="rcta-name">Planilha Mercado Livre + Shopee Brasil</strong>
+                <span class="rcta-desc" data-i18n="rcta.brazil.desc">Mercado Livre vs Shopee Brasil fees, the R$ 79 band and Simples Nacional (PT-BR)</span>
+                <span class="rcta-price"><s>$13</s> <b>$9.10</b> <em data-i18n="rcta.withCode">with FIRSTWEEK30</em></span>
+                <span class="rcta-view" data-i18n="rcta.view">View on Gumroad →</span>
+              </a>
+            </div>
+            <div class="result-cta-foot">
+              <a class="result-cta-guide" href="./guide" data-guide-link data-guide-ko="../guide" data-guide-en="./guide" data-i18n="rcta.guide">Read the 15-channel fee &amp; settlement guide →</a>
+              <p class="result-cta-fine" data-i18n="rcta.fine">The FIRSTWEEK30 code is valid until Dec 27. The calculator stays free.</p>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 data-i18n="imp.breakdown">Breakdown</h2>
+              <p class="hint" data-i18n="imp.breakdown.hint">Duty is a cost. Import VAT is money a VAT-registered seller recovers, so it is not added to the landed cost.</p>
+            </div>
+            <dl class="breakdown" id="import-breakdown"></dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA: 상황별 Gumroad OS — 상품 URL이 설정된 카드만 보입니다(app.js의 LINKS). -->
+  <section class="cta-band" id="cta-band" hidden aria-labelledby="cta-title">
+    <h2 id="cta-title" class="cta-title" data-i18n="cta.title">If you want to act on this</h2>
+    <p class="cta-lead" data-i18n="cta.lead">The OS for your channel is shown first.</p>
+    <div class="cta-context">
+      <span class="cta-context-label" data-i18n="cta.contextLabel">Your situation</span>
+      <button type="button" class="cta-chip" data-cta-context="global" aria-pressed="false" data-i18n="cta.ctx.global">Global seller</button>
+      <button type="button" class="cta-chip" data-cta-context="korea" aria-pressed="false" data-i18n="cta.ctx.korea">Korea solo founder</button>
+      <button type="button" class="cta-chip" data-cta-context="sea" aria-pressed="false" data-i18n="cta.ctx.sea">Southeast Asia</button>
+      <button type="button" class="cta-chip" data-cta-context="brazil" aria-pressed="false" data-i18n="cta.ctx.brazil">Brazil</button>
+    </div>
+    <div class="cta-grid">
+      <article class="cta-card" data-cta="ecom" data-context="global" hidden>
+        <p class="cta-kicker">Global · Gumroad · $49</p>
+        <h3>Korea E-Commerce OS</h3>
+        <p class="cta-price">$49</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.ecom.p1">16 channels, VAT and landed cost as a 12-sheet editable workbook</li>
+          <li data-i18n="cta.ecom.p2">120-SKU unit economics, break-even price and ROAS + 21-page playbook</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="ecom" href="https://anatomproject.gumroad.com/l/korea-ecommerce-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-en-ecom" rel="noopener" data-i18n="cta.gumroad">View on Gumroad</a>
+      </article>
+
+      <article class="cta-card" data-cta="solo" data-context="korea" hidden>
+        <p class="cta-kicker">Korea · Gumroad · $17</p>
+        <h3>Korea Solo-Founder Revenue·Payout·Tax Reserve OS</h3>
+        <p class="cta-price">$17</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.solo.p1">Gumroad, Fiverr, Etsy, Payoneer, PayPal and a Korean marketplace</li>
+          <li data-i18n="cta.solo.p2">VAT, 3.3% withholding and income-tax reserve in a 12-month workbook</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="solo" href="https://anatomproject.gumroad.com/l/korea-solo-founder-revenue-payout-tax-reserve-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-en-solo" rel="noopener" data-i18n="cta.gumroad">View on Gumroad</a>
+      </article>
+
+      <article class="cta-card" data-cta="sea" data-context="sea" hidden>
+        <p class="cta-kicker">Southeast Asia · Gumroad · $19</p>
+        <h3>SEA Marketplace Profit &amp; Fee OS</h3>
+        <p class="cta-price">$19</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.sea.p1">Shopee, Lazada and TikTok Shop across 8 SEA markets</li>
+          <li data-i18n="cta.sea.p2">Fixed fees, orders needed and minimum price + 10-page guide</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="sea" href="https://anatomproject.gumroad.com/l/sea-marketplace-profit-os?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-en-sea" rel="noopener" data-i18n="cta.gumroad">View on Gumroad</a>
+      </article>
+
+      <article class="cta-card" data-cta="brazil" data-context="brazil" hidden>
+        <p class="cta-kicker">Brazil · Gumroad · $13</p>
+        <h3>Planilha Mercado Livre + Shopee Brasil</h3>
+        <p class="cta-price">$13</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.brazil.p1">Mercado Livre Clássico and Premium vs Shopee Brasil (PT-BR)</li>
+          <li data-i18n="cta.brazil.p2">The R$ 79 fixed-fee band, free shipping, Simples Nacional and MEI</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="brazil" href="https://anatomproject.gumroad.com/l/planilha-margem-mercado-livre-shopee-brasil?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-en-brazil" rel="noopener" data-i18n="cta.gumroad">View on Gumroad</a>
+      </article>
+
+      <article class="cta-card" data-cta="kit" hidden>
+        <p class="cta-kicker">Global · Gumroad · $29</p>
+        <h3>Korea Market Entry Kit</h3>
+        <p class="cta-price">$29</p>
+        <ul class="cta-list">
+          <li data-i18n="cta.kit.p1">The same fee math as an editable spreadsheet, with each rate dated</li>
+          <li data-i18n="cta.kit.p2">Certificates, customs thresholds + a 90-day launch sequence (KR/EN)</li>
+        </ul>
+        <a class="btn btn-primary" data-cta-link="kit" href="https://anatomproject.gumroad.com/l/korea-market-entry-kit?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-en-kit" rel="noopener" data-i18n="cta.gumroad">View on Gumroad</a>
+      </article>
+
+    </div>
+    <p class="cta-free" data-cta="sampler" hidden>
+      <span data-i18n="cta.sampler.lead">Start free:</span>
+      <a data-cta-link="sampler" href="https://anatomproject.gumroad.com/l/korean-business-phrase-sampler?utm_source=calc&amp;utm_medium=cta&amp;utm_campaign=calc-en-sampler" rel="noopener" data-i18n="cta.sampler.link">Free sample PDF ($0)</a>
+    </p>
+    <p class="cta-fine" data-i18n="cta.fine">Take only what you need. The calculator stays free.</p>
+  </section>
+
+  <!-- 가이드(검색 유입용 심화 페이지) — 계산기와 같은 요율표를 쓰는 정적 페이지 -->
+  <section class="guide-band" aria-labelledby="guide-band-title">
+    <div class="guide-band-head">
+      <h2 id="guide-band-title" data-i18n="guide.title">The fee &amp; settlement guide</h2>
+      <p class="hint" data-i18n="guide.lead">All 15 channels with their fee, settlement timing and VAT structure in one table, plus three worked margin cases and the date each rate was checked.</p>
+    </div>
+    <ul class="guide-band-list">
+      <li><a href="./guide#table13" data-guide-link data-guide-ko="../guide#table13" data-guide-en="./guide#table13" data-i18n="guide.link1">15-channel table</a></li>
+      <li><a href="./guide#cases" data-guide-link data-guide-ko="../guide#cases" data-guide-en="./guide#cases" data-i18n="guide.link2">Three margin cases</a></li>
+      <li><a href="./guide#landed" data-guide-link data-guide-ko="../guide#vat" data-guide-en="./guide#landed" data-i18n="guide.link3">VAT &amp; landed cost</a></li>
+    </ul>
+    <a class="btn btn-primary guide-band-cta" href="./guide" data-guide-link data-guide-ko="../guide" data-guide-en="./guide" data-i18n="guide.cta">Read the guide</a>
+  </section>
+
+  <section class="rates" id="rates">
+    <div class="section-head">
+      <h2 data-i18n="rates.title">Where the rates come from</h2>
+      <p class="hint" data-i18n="rates.hint">Checked = read in the platform&#x27;s own documentation · Estimate = a planning assumption. Rates change; when you quote one, quote the date with it.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="rates-table" id="rates-table"></table>
+    </div>
+    <p class="aside" data-i18n="rates.source">Rates checked 15 December 2026 (Etsy checked 16 December 2026) · FX 1 USD = 1,330 KRW (planning rate). The source list is in the repository README.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 data-i18n="faq.title">Questions</h2>
+    <details>
+      <summary data-i18n="faq.q1">Where do the rates come from?</summary>
+      <p data-i18n="faq.a1">Each rate was read in the platform&#x27;s own documentation and checked on 15 December 2026. The per-channel source is in the &#x27;Source&#x27; column of the table above, and the links are listed in the repository README. When a rate changes, editing the table in assets/calc.js updates every calculation.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q2">Why is Kmong 21.67%?</summary>
+      <p data-i18n="faq.a2">That is the effective rate: 16.4% sales fee + 3.3% payment-network fee + VAT, for orders up to 700,000 KRW. Above that threshold the tier rate drops, so the effective rate does too.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q3">Should I enter the price with VAT?</summary>
+      <p data-i18n="faq.a3">Yes — the amount the customer actually pays, VAT included. How VAT is reported depends on your business type, so confirm the filing amount with a tax professional. The Import &amp; margin tab separates revenue before VAT from the margin.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q4">Are the withdrawal and FX losses exact?</summary>
+      <p data-i18n="faq.a4">Gumroad pays KRW directly to a Korean account, so there is no conversion loss (checked). Fiverr, PayPal, Payhip and Ko-fi route money through PayPal, and the 7.5% and 3% shown are estimates. Etsy charges no conversion fee on USD listings, so only the Payoneer withdrawal loss applies; 2.5% is kept as a conservative figure you can override. The real loss depends on the withdrawal amount and that day&#x27;s rate.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q5">Can I save or share the result?</summary>
+      <p data-i18n="faq.a5">Your inputs live in the URL, so &#x27;Copy link&#x27; shares the exact same view. Everything is calculated in your browser and nothing is sent to a server. &#x27;Download CSV&#x27; saves the comparison table for Excel.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q6">How do I find the price that hits my target margin?</summary>
+      <p data-i18n="faq.a6">In &#x27;Target price&#x27;, choose a margin rate or a margin amount per unit. Your cost, shipping and per-order ads are treated as costs, and each channel shows the lowest price that reaches the target: rounded up to ₩100 for domestic channels and to $0.01 for global ones. A channel whose fee is larger than your target margin is marked &#x27;Not possible&#x27;.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q7">Can I compare several products?</summary>
+      <p data-i18n="faq.a7">Add up to 12 products with name, price, cost, shipping and ad spend in &#x27;Compare several products&#x27;. Every product is calculated against all 15 channels with the same rate table, so you can see which channel is best for each, and &#x27;Export CSV&#x27; gives you the full product × channel table for Excel. The list is stored in your browser only.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q8">What dollar price should I set for selling abroad?</summary>
+      <p data-i18n="faq.a8">Choose the margin you want in KRW first, then read the global rows of the target-price table. Gumroad takes 10% + $0.50 + card 2.9% + $0.30 and pays KRW into a Korean bank, so it needs a lower dollar price than PayPal or Fiverr to leave you the same margin. Change the FX rate in the form and everything recalculates.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q9">What if my return rate or my real fee rates differ from the defaults?</summary>
+      <p data-i18n="faq.a9">Enter a return rate and a cost per return, and the expected cost per sale (rate × cost) is applied to margin, break-even and the target-price table. If you pay a different rate on a channel, tick &#x27;Calculate with my own fee rates&#x27; and edit that channel: on global channels only the percentage part changes and the fixed fees stay. Your rate settings are stored in this browser only and are not carried in a shared link.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="footer.line1">Rates checked 15 December 2026. This calculator is a planning tool, not tax or accounting advice.</p>
+  <p data-i18n="footer.line2">Drafted with AI tools and reviewed and verified by hand. Nothing you type is stored.</p>
+  <p class="footer-disclaimer" data-i18n="footer.disclaimer">KoreaPayout is operated by Mozzi Works and is an independent calculator. It is not affiliated with, endorsed by, or sponsored by Etsy, Shopify, Amazon, Gumroad, Payoneer, PayPal, Stripe, or Kmong. All trademarks belong to their respective owners.</p>
+  <p class="footer-operator"><span data-i18n="footer.operator">Operated by Mozzi Works (Kwanghyeon Baek)</span> · <span data-i18n="footer.contact">Contact:</span> <!--email_off--><a href="mailto:biz@koreapayout.com">biz@koreapayout.com</a><!--/email_off--></p>
+  <p class="footer-links"><a href="./privacy" data-guide-link data-guide-ko="../privacy" data-guide-en="./privacy" data-i18n="footer.privacy">Privacy Policy</a> · <a href="./terms" data-guide-link data-guide-ko="../terms" data-guide-en="./terms" data-i18n="footer.terms">Terms of Service</a></p>
+</footer>
+
+<div class="sticky-sum" id="sticky-sum" hidden aria-hidden="true">
+  <div class="sticky-main">
+    <span class="sticky-label" id="sticky-label" data-i18n="sum.label">Best net payout</span>
+    <b class="sticky-value" id="sticky-value">—</b>
+  </div>
+  <div class="sticky-meta">
+    <span class="sticky-delta" id="sticky-delta">—</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/calc.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

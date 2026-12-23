@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Deployment folders, not pages — no reason to index them.
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /docs/
+
+Sitemap: https://mozzi-works.com/payout/sitemap.xml
