@@ -23,6 +23,7 @@ REQUIRED_PAGES = [
     "products/content-calendar-ad-roas-tracker-2027.html",
     "products/small-business-bookkeeping-tax-tracker-2027.html",
     "products/payroll-pto-labor-cost-tracker-2027.html",
+    "products/startup-investor-pitch-deck-2027.html",
     "privacy.html",
     "terms.html",
     "refund-policy.html",
@@ -69,6 +70,17 @@ REQUIRED_FILES = [
     "assets/img/payroll-screen-pto.png",
     "assets/img/payroll-screen-stub.png",
     "assets/img/payroll-screen-dept.png",
+    "assets/img/pitchdeck-cover-1280x720.png",
+    "assets/img/pitchdeck-cover-600x600.png",
+    "assets/img/pitchdeck-preview-01-whats-inside.png",
+    "assets/img/pitchdeck-preview-02-key-features.png",
+    "assets/img/pitchdeck-preview-03-setup-faq.png",
+    "assets/img/pitchdeck-screen-summary.png",
+    "assets/img/pitchdeck-screen-market.png",
+    "assets/img/pitchdeck-screen-traction.png",
+    "assets/img/pitchdeck-screen-unit.png",
+    "assets/img/pitchdeck-screen-financials.png",
+    "assets/img/pitchdeck-screen-usefunds.png",
 ]
 
 VOID = {
@@ -229,10 +241,14 @@ def main() -> int:
                             "products/content-calendar-ad-roas-tracker-2027.html",
                             "products/small-business-bookkeeping-tax-tracker-2027.html",
                             "products/payroll-pto-labor-cost-tracker-2027.html",
+                            "products/startup-investor-pitch-deck-2027.html",
                             "https://www.creem.io/product/prod_5acOMStcdrYB61qAhpvYGm",
                             "https://payhip.com/b/yp9gB",
                             "https://www.creem.io/product/prod_4z1qVwBiFRkOVLurfIIJlN",
-                            "https://payhip.com/b/dckEH"):
+                            "https://payhip.com/b/dckEH",
+                            "https://www.creem.io/product/prod_3l8mMp9ft1Doyf6Vh8Lb1U",
+                            "https://payhip.com/b/1bK6a",
+                            "$14.90"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/content-calendar-ad-roas-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_36yYXfY2adqARzMGrcldGA",
@@ -245,6 +261,10 @@ def main() -> int:
         if rel == "products/payroll-pto-labor-cost-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_4z1qVwBiFRkOVLurfIIJlN",
                             "https://payhip.com/b/dckEH", "data-buy-link"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/startup-investor-pitch-deck-2027.html":
+            for needle in ("https://www.creem.io/product/prod_3l8mMp9ft1Doyf6Vh8Lb1U",
+                            "https://payhip.com/b/1bK6a", "data-buy-link", "$14.90"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel in ("privacy.html", "terms.html", "refund-policy.html"):
             for needle in ("privacy.html", "terms.html", "refund-policy.html", "Last updated: December 22, 2026"):
@@ -305,6 +325,7 @@ def main() -> int:
                 f"https://{DOMAIN}/products/content-calendar-ad-roas-tracker-2027.html",
                 f"https://{DOMAIN}/products/small-business-bookkeeping-tax-tracker-2027.html",
                 f"https://{DOMAIN}/products/payroll-pto-labor-cost-tracker-2027.html",
+                f"https://{DOMAIN}/products/startup-investor-pitch-deck-2027.html",
                 f"https://{DOMAIN}/privacy.html", f"https://{DOMAIN}/terms.html",
                 f"https://{DOMAIN}/refund-policy.html"):
         check(f"<loc>{url}</loc>" in sm, f"sitemap.xml: missing {url}")
