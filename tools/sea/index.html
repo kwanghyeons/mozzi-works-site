@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopee · TikTok Shop · Lazada Seller Margin Calculator (SEA)</title>
+<meta name="description" content="Free margin and profit calculator for Shopee, TikTok Shop and Lazada sellers in the Philippines, Malaysia, Singapore, Indonesia and Thailand. Multi-currency, fee presets, break-even price and target margin.">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Mozzi Works (Kwanghyeon Baek)">
+<link rel="canonical" href="https://mozzi-works.com/tools/sea/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mozzi Works">
+<meta property="og:title" content="Shopee · TikTok Shop · Lazada Seller Margin Calculator (SEA)">
+<meta property="og:description" content="Free margin and profit calculator for Shopee, TikTok Shop and Lazada sellers in the Philippines, Malaysia, Singapore, Indonesia and Thailand. Multi-currency, fee presets, break-even price and target margin.">
+<meta property="og:url" content="https://mozzi-works.com/tools/sea/">
+<style>
+  :root{
+    --ink:#0c1626; --ink-2:#1d2a3d; --muted:#5d6a7e; --muted-2:#8592a6;
+    --line:#e3e8ef; --line-2:#eef1f6; --bg:#f5f7fa; --surface:#ffffff; --surface-2:#fafbfd;
+    --brand:#0f9d6e; --brand-ink:#0a6b4c; --brand-soft:#e7f8f1; --brand-line:#b6ebd8;
+    --fee:#f59e0b; --fee-soft:#fef3c7; --cost:#7c8aa0; --cost-soft:#eef1f6;
+    --net:#10b981; --net-soft:#e6faf2;
+    --bad:#d92d20; --bad-soft:#fef3f2; --warn:#b54708; --warn-soft:#fff6e6;
+    --ok:#175cd3; --ok-soft:#eff6ff; --great:#067647; --great-soft:#e9f9f1;
+    --shadow:0 1px 2px rgba(12,22,38,.05), 0 8px 24px -12px rgba(12,22,38,.12);
+    --shadow-lg:0 24px 60px -24px rgba(12,22,38,.28), 0 2px 6px rgba(12,22,38,.05);
+    --radius:18px;
+  }
+  html[data-theme="dark"]{
+    --ink:#eef3fa; --ink-2:#dbe4f0; --muted:#9aa8bd; --muted-2:#7d8ba0;
+    --line:#212c3c; --line-2:#1a2432; --bg:#070b12; --surface:#0e1521; --surface-2:#121b29;
+    --brand:#34d399; --brand-ink:#6ee7b7; --brand-soft:#0d2b23; --brand-line:#1c4d3d;
+    --fee:#fbbf24; --fee-soft:#3a2a08; --cost:#94a3b8; --cost-soft:#1c2534;
+    --net:#34d399; --net-soft:#0d2b23;
+    --bad:#f97066; --bad-soft:#3a1310; --warn:#fdb022; --warn-soft:#39260a;
+    --ok:#84adff; --ok-soft:#122037; --great:#6ce9a6; --great-soft:#0d2b23;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 40px -22px rgba(0,0,0,.9);
+    --shadow-lg:0 30px 70px -30px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 12% -8%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
+      radial-gradient(700px 420px at 90% 0%, color-mix(in srgb, #4f7cff 10%, transparent), transparent 70%),
+      var(--bg);
+    color:var(--ink); min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px 72px}
+
+  .topbar{
+    position:sticky;top:0;z-index:30;margin:0 -20px 22px;padding:12px 20px;
+    display:flex;align-items:center;gap:14px;
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line-2);
+  }
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.2px;font-size:15px;color:var(--ink)}
+  .logo b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+    background:linear-gradient(150deg,var(--brand),color-mix(in srgb,var(--brand) 55%, #0b3f6b));
+    color:#fff;font-size:12px;letter-spacing:-.5px;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--brand) 70%, transparent)}
+  .topbar .spacer{flex:1}
+  .tbtn{
+    display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;
+    padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-2);cursor:pointer;transition:.16s ease;
+  }
+  .tbtn:hover{background:var(--surface-2);border-color:var(--muted-2)}
+  .tbtn .ic{font-size:14px;line-height:1}
+  @media (max-width:620px){ .tbtn .lbl{display:none} .tbtn{padding:8px 10px} }
+
+  header.head{margin:6px 0 20px;max-width:780px}
+  header.head h1{font-size:clamp(24px,3.4vw,34px);line-height:1.16;letter-spacing:-.9px;margin:0 0 10px;font-weight:800}
+  header.head p{margin:0;color:var(--muted);font-size:15px}
+  header.head p.byline{margin:8px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.5}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--surface) 85%, transparent);
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:center;gap:5px}
+  .chip i{width:5px;height:5px;border-radius:50%;background:var(--brand);display:inline-block}
+
+  .hero{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
+    box-shadow:var(--shadow-lg);overflow:hidden;margin-bottom:18px;
+  }
+  .hero-l{padding:26px 28px;border-right:1px solid var(--line-2)}
+  .hero-r{padding:24px 26px;background:var(--surface-2);display:flex;flex-direction:column;justify-content:center}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin:0 0 6px}
+  .keep{font-size:clamp(38px,6.2vw,56px);line-height:1.02;font-weight:800;letter-spacing:-2.4px;margin:0 0 10px;
+    color:var(--ink);font-variant-numeric:tabular-nums}
+  .keep.neg{color:var(--bad)}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:20px}
+  .badge{font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
+  .badge.bad{background:var(--bad-soft);color:var(--bad)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge.ok{background:var(--ok-soft);color:var(--ok)}
+  .badge.great{background:var(--great-soft);color:var(--great)}
+  .badge.neutral{background:var(--cost-soft);color:var(--muted)}
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .tile{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:var(--surface)}
+  .tile .k{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin:0 0 4px;min-height:26px;line-height:1.28}
+  .tile .v{font-size:15px;font-weight:800;letter-spacing:-.3px;margin:0;color:var(--ink)}
+  .tile.hi{border-color:var(--brand-line);background:var(--brand-soft)}
+  .tile.hi .v{color:var(--brand-ink)}
+
+  .flow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .flow-top .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .flow-top .tot{font-size:17px;font-weight:800;letter-spacing:-.4px}
+  .flowbar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--cost-soft);box-shadow:inset 0 0 0 1px var(--line)}
+  .seg{display:flex;align-items:center;justify-content:center;min-width:0;transition:width .28s cubic-bezier(.4,0,.2,1)}
+  .seg span{font-size:11px;font-weight:800;color:#fff;opacity:.95;padding:0 6px;white-space:nowrap;overflow:hidden}
+  .seg.hide-label span{display:none}
+  .seg-fee{background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+  .seg-cost{background:linear-gradient(180deg,#9aa8bd,#7c8aa0)}
+  .seg-net{background:linear-gradient(180deg,#34d399,#0f9d6e)}
+  html[data-theme="dark"] .seg span{color:#06120d}
+  .flowbar.loss{box-shadow:inset 0 0 0 1px var(--bad)}
+  .legend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:7px}
+  .legend li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+  .legend .sw{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+  .legend .nm{flex:1;color:var(--muted)}
+  .legend .am{font-weight:700;font-variant-numeric:tabular-nums}
+  .legend .pc{width:52px;text-align:right;color:var(--muted-2);font-size:12px}
+  .flow-note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .flow-note b{color:var(--bad)}
+
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:16px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .card h2{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin:0;font-weight:800}
+  .card-head .hint2{font-size:11.5px;color:var(--muted-2)}
+
+  label.fl{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px;color:var(--ink-2)}
+  .hint{font-weight:500;color:var(--muted-2);font-size:11.5px;display:block;margin-top:1px}
+  .field{margin-bottom:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  input[type=number],select{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-size:15px;
+    background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;font-family:inherit;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=number]:hover,select:hover{border-color:var(--muted-2)}
+  input[type=number]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%, transparent)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  .suffix{position:relative}
+  .suffix input{padding-right:44px}
+  .suffix span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted-2);font-size:13px;font-weight:600;pointer-events:none}
+  .check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink-2);margin:0 0 14px;
+    padding:10px 12px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface-2)}
+  .check input{margin:2px 0 0;accent-color:var(--brand);width:15px;height:15px}
+  .note{font-size:12px;color:var(--muted);margin:2px 0 0;padding:11px 12px;background:var(--surface-2);
+    border:1px solid var(--line-2);border-radius:11px;line-height:1.55}
+
+  .slider{margin:2px 0 6px}
+  .slider-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .valpill{font-size:12.5px;font-weight:800;color:var(--brand-ink);background:var(--brand-soft);
+    border:1px solid var(--brand-line);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+  .track{position:relative;height:30px;display:flex;align-items:center}
+  .track input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;margin:0;
+    background:linear-gradient(90deg,var(--brand) 0%,var(--brand) var(--pct,20%),var(--line) var(--pct,20%),var(--line) 100%);
+    outline:none;cursor:pointer;
+  }
+  .track input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;cursor:grab;
+    border:3px solid var(--brand);box-shadow:0 2px 6px rgba(12,22,38,.22);
+  }
+  .track input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:grab}
+  .marks{position:relative;height:34px;margin-top:1px}
+  .mark{position:absolute;top:0;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:var(--muted-2);
+    white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px}
+  .mark::before{content:"";width:1px;height:5px;background:var(--line)}
+  .mark.be{color:var(--warn)}
+  .mark.tp{color:var(--ok);top:13px}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .preset{font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);transition:.14s}
+  .preset:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
+  .preset.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+
+  table.br{width:100%;border-collapse:collapse}
+  table.br td{padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+  table.br td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.br tr.sub td{color:var(--muted);font-size:12.5px;padding:5px 0 5px 14px;border-bottom:none}
+  table.br tr.line td{border-bottom:1px solid var(--line);font-weight:700;padding-top:11px}
+  table.br tr.total td{border-bottom:none;border-top:2px solid var(--ink);font-weight:800;font-size:15px;padding-top:12px}
+  table.br tr.total td:last-child{font-size:17px;letter-spacing:-.4px}
+  .targetbox{margin-top:16px;padding:14px;border:1px solid var(--brand-line);border-radius:13px;background:var(--brand-soft)}
+  .targetbox .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);margin:0 0 8px}
+  .targetbox .v{font-size:24px;font-weight:800;letter-spacing:-.9px;margin:6px 0 0;color:var(--brand-ink)}
+  .targetbox .in{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--brand-ink);font-weight:600}
+  .targetbox .in input{width:66px;padding:5px 8px;font-size:13px;text-align:right;border-radius:8px}
+
+  section.compare{margin-top:16px}
+  section.compare table{width:100%;border-collapse:collapse}
+  section.compare th{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted-2);
+    text-align:right;padding:0 10px 10px;font-weight:800}
+  section.compare th:first-child{text-align:left}
+  section.compare td{padding:10px;border-top:1px solid var(--line-2);font-size:13.5px;text-align:right;vertical-align:middle}
+  section.compare td:first-child{text-align:left;font-weight:700;max-width:230px}
+  section.compare td.keepcell{min-width:130px}
+  .cbar{height:6px;border-radius:999px;background:var(--line-2);overflow:hidden;margin-top:5px}
+  .cbar i{display:block;height:100%;border-radius:999px;background:var(--cost)}
+  .cbar i.good{background:linear-gradient(90deg,#34d399,#0f9d6e)}
+  .cbar i.thin{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .cbar i.bad{background:linear-gradient(90deg,#f97066,#d92d20)}
+  section.compare tr.this{background:var(--brand-soft)}
+  section.compare tr.this td:first-child{color:var(--brand-ink)}
+  section.compare tr.this td{border-top-color:var(--brand-line)}
+  .cname{display:flex;align-items:center;gap:7px}
+  .cname .tag{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--brand);color:#fff}
+
+  .cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
+    background:linear-gradient(120deg,#0b2b22,#0e3a2c 55%,#123a46);color:#e8fff6;border-radius:var(--radius);
+    padding:18px 20px;border:1px solid #1c4d3d}
+  .cta p{margin:0;font-size:14px;line-height:1.5}
+  .cta p strong{font-size:14.5px}
+  .cta .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .cta a{display:inline-block;background:#ffffff;color:#0b2b22;text-decoration:none;font-weight:800;font-size:13px;
+    padding:10px 15px;border-radius:10px;white-space:nowrap}
+  .cta a.ghost{background:transparent;color:#c9f5e6;border:1px solid #3c6f60;font-weight:700}
+  /* ---------- launch banner (LAUNCH40) ---------- */
+  .launch{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+    background:#fff6e0;border:1px solid #f2c56b;border-radius:14px;padding:11px 16px;
+    color:#5a3a00;font-size:13.5px;line-height:1.45}
+  .launch .tag{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    background:#b45309;color:#fff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .launch .code{display:inline-block;font-weight:800;letter-spacing:.05em;background:#0b2b22;color:#e8fff6;
+    border-radius:6px;padding:0 6px;margin:0 1px}
+  .launch .grow{flex:1;min-width:200px}
+  .launch a{display:inline-block;background:#0f9d6e;color:#fff;text-decoration:none;font-weight:800;
+    font-size:13px;padding:8px 14px;border-radius:10px;white-space:nowrap}
+  .launch a:hover{background:#0a6b4c}
+  .hero-cta{margin:12px 0 0;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--muted)}
+  .hero-cta b{color:var(--brand-ink);font-weight:800}
+  .hero-cta a{color:var(--brand-ink);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+  html[data-theme="dark"] .launch{background:#2a1f08;border-color:#6b4a12;color:#ffe2a8}
+  html[data-theme="dark"] .launch .tag{background:#fbbf24;color:#2a1f08}
+  html[data-theme="dark"] .launch .code{background:#34d399;color:#062217}
+  html[data-theme="dark"] .launch a{background:#34d399;color:#062217}
+  html[data-theme="dark"] .launch a:hover{background:#6ee7b7}
+  html[data-theme="dark"] .hero-cta b, html[data-theme="dark"] .hero-cta a{color:#6ee7b7}
+  .foot{margin-top:20px;font-size:11.5px;color:var(--muted-2);line-height:1.7;max-width:900px}
+  .foot a{color:var(--brand-ink)}
+  .foot-legal{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;background:var(--surface);display:grid;gap:5px;font-size:12px;color:var(--muted);line-height:1.6;max-width:900px}
+  .foot-legal p{margin:0}
+  .foot-legal .nonaffil{color:var(--ink-2)}
+  .foot-legal a{color:var(--brand-ink)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;gap:12px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--surface) 92%, transparent);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.5)}
+  .sticky .k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin:0}
+  .sticky .v{font-size:19px;font-weight:800;letter-spacing:-.6px;margin:0}
+  .sticky .m{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);text-align:right;line-height:1.35}
+  .sticky .m b{display:block;color:var(--ink);font-size:14px}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr}
+    .hero-l{border-right:none;border-bottom:1px solid var(--line-2);padding:22px 20px}
+    .hero-r{padding:20px}
+  }
+  @media (max-width:860px){
+    .cols{grid-template-columns:1fr}
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sticky{display:flex}
+    .wrap{padding-bottom:96px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px 96px}
+    .topbar{margin:0 -14px 16px;padding:10px 14px}
+    .row2{grid-template-columns:1fr}
+    .card{padding:16px;border-radius:15px}
+    .hero-l,.hero-r{padding:18px 16px}
+    input[type=number],select{font-size:16px}
+    section.compare td:first-child{max-width:120px;font-size:12.5px}
+    .cname .tag{display:none}
+  }
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff !important;color:#111}
+    .topbar,.sticky,.presets,.marks,.cta,.launch,.hero-cta,.slider{display:none !important}
+    .hero{box-shadow:none;border-color:#ccc}
+    .card{box-shadow:none;break-inside:avoid}
+    .cols{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="logo"><b>MW</b> Mozzi Works</div>
+    <div class="spacer"></div>
+    <button class="tbtn" type="button" id="theme" aria-label="Toggle dark mode"><span class="ic" id="theme-ic">◐</span><span class="lbl">Theme</span></button>
+    <button class="tbtn" type="button" id="print"><span class="ic">⎙</span><span class="lbl">Print / PDF</span></button>
+    <button class="tbtn" type="button" id="reset"><span class="ic">↺</span><span class="lbl">Reset</span></button>
+  </div>
+
+  <header class="head">
+    <h1>Shopee · TikTok Shop · Lazada Seller Margin Calculator</h1>
+    <p>Pick your market and channel, type your price and costs. See the real fee cut, what you actually keep per order, your margin, the break-even price and the price you need for a target margin.</p>
+    <p class="byline">An independent calculator by Mozzi Works. Not affiliated with, endorsed by, or sponsored by Shopee, TikTok Shop, Lazada, or Gumroad.</p>
+    <div class="meta">
+      <span class="chip"><i></i>Free · no sign-up</span>
+      <span class="chip"><i></i>Works offline</span>
+      <span class="chip"><i></i>Rates checked Dec 2026</span>
+      <span class="chip"><i></i>PHP · MYR · SGD · IDR · THB · USD</span>
+    </div>
+  </header>
+
+  <div class="launch" role="note">
+    <span class="tag">Launch week</span>
+    <span class="grow"><b>40% OFF · first 20 buyers</b> — use code <span class="code">LAUNCH40</span> on the Fee &amp; Net Profit Starter Kit ($9 → $5.40)</span>
+    <a href="https://atomix65.gumroad.com/l/fee-net-profit-starter-kit/LAUNCH40?wanted=true">Get the Starter Kit for $5.40 →</a>
+  </div>
+
+  <section class="hero" aria-label="Result">
+    <div class="hero-l">
+      <p class="eyebrow">Net profit per order</p>
+      <p class="keep" id="keep" aria-live="polite">₱0.00</p>
+      <div class="badges">
+        <span class="badge neutral" id="verdict">—</span>
+        <span class="badge neutral" id="marg">margin —</span>
+        <span class="badge neutral" id="payoutbadge">payout —</span>
+      </div>
+      <div class="tiles">
+        <div class="tile"><p class="k">Platform fees</p><p class="v" id="t-fees">—</p></div>
+        <div class="tile"><p class="k">Your costs</p><p class="v" id="t-costs">—</p></div>
+        <div class="tile"><p class="k">Break-even price</p><p class="v" id="be">—</p></div>
+        <div class="tile hi"><p class="k">Price for <span id="t-marginlbl">30</span>% margin</p><p class="v" id="targetprice">—</p></div>
+      </div>
+      <p class="hero-cta">This order's fee math is in the <b>Starter Kit</b> — <b>$5.40</b> with code LAUNCH40 ($9 list · first 20 buyers). <a href="https://atomix65.gumroad.com/l/fee-net-profit-starter-kit/LAUNCH40?wanted=true">See the Starter Kit →</a></p>
+    </div>
+    <div class="hero-r">
+      <div class="flow-top">
+        <span class="lbl">Where the order total goes</span>
+        <span class="tot" id="flowtotal">₱0.00</span>
+      </div>
+      <div class="flowbar" id="flowbar" role="img" aria-label="Split of the order total">
+        <div class="seg seg-fee" id="seg-fee"><span id="seg-fee-l">Fees</span></div>
+        <div class="seg seg-cost" id="seg-cost"><span id="seg-cost-l">Costs</span></div>
+        <div class="seg seg-net" id="seg-net"><span id="seg-net-l">You keep</span></div>
+      </div>
+      <ul class="legend">
+        <li><span class="sw" style="background:var(--fee)"></span><span class="nm">Platform fees</span><span class="am" id="lg-fee">₱0.00</span><span class="pc" id="lg-feep">0%</span></li>
+        <li><span class="sw" style="background:var(--cost)"></span><span class="nm">Your costs</span><span class="am" id="lg-cost">₱0.00</span><span class="pc" id="lg-costp">0%</span></li>
+        <li><span class="sw" style="background:var(--net)"></span><span class="nm">You keep</span><span class="am" id="lg-net">₱0.00</span><span class="pc" id="lg-netp">0%</span></li>
+      </ul>
+      <p class="flow-note" id="flownote">Every order is split three ways: what the platform takes, what it costs you to deliver, and what lands in your account.</p>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div>
+      <div class="card">
+        <div class="card-head"><h2>Your order</h2><span class="hint2" id="o-hint">Shopee · Philippines</span></div>
+
+        <div class="row2">
+          <div class="field">
+            <label class="fl" for="market">Market · currency</label>
+            <select id="market"></select>
+          </div>
+          <div class="field">
+            <label class="fl" for="ch">Channel</label>
+            <select id="ch"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl" for="price">Item price</label>
+          <div class="slider">
+            <div class="slider-head">
+              <span class="hint" style="margin:0">Drag to explore, or type an exact number</span>
+              <span class="valpill" id="pricepill">₱0</span>
+            </div>
+            <div class="track"><input type="range" id="price-range" min="0" max="5000" step="1" value="899" aria-label="Item price slider"></div>
+            <div class="marks" id="pricemarks">
+              <span class="mark be" id="mark-be" style="left:0%">BE</span>
+              <span class="mark tp" id="mark-tp" style="left:0%">target</span>
+            </div>
+            <div class="presets" id="presets"></div>
+          </div>
+          <div class="suffix" style="margin-top:8px"><input id="price" type="number" min="0" step="0.01" value="899"><span id="pricecur">₱</span></div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label class="fl" for="ship">Shipping charged to buyer</label>
+            <div class="suffix"><input id="ship" type="number" min="0" step="0.01" value="0"><span id="shipcur">₱</span></div>
+          </div>
+          <div class="field">
+            <label class="fl" for="ads">Ad cost per order <span class="hint">optional</span></label>
+            <div class="suffix"><input id="ads" type="number" min="0" step="0.01" value="60"><span id="adscur">₱</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>What it costs you</h2><span class="hint2">per order</span></div>
+        <div class="row2">
+          <div class="field">
+            <label class="fl" for="cogs">Product cost (COGS)</label>
+            <div class="suffix"><input id="cogs" type="number" min="0" step="0.01" value="420"><span id="cogscur">₱</span></div>
+          </div>
+          <div class="field">
+            <label class="fl" for="shipcost">Shipping you pay</label>
+            <div class="suffix"><input id="shipcost" type="number" min="0" step="0.01" value="65"><span id="shipcostcur">₱</span></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="fl" for="pack">Packaging</label>
+            <div class="suffix"><input id="pack" type="number" min="0" step="0.01" value="15"><span id="packcur">₱</span></div>
+          </div>
+          <div class="field">
+            <label class="fl" for="other">Other cost per order</label>
+            <div class="suffix"><input id="other" type="number" min="0" step="0.01" value="0"><span id="othercur">₱</span></div>
+          </div>
+        </div>
+        <p class="hint" style="margin:-2px 0 0">Returns, labels, samples — anything the order eats.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Platform fees</h2><span class="hint2">prefilled, edit anything</span></div>
+        <div class="row2">
+          <div class="field">
+            <label class="fl" for="commission">Commission <span class="hint">% of item price</span></label>
+            <div class="suffix"><input id="commission" type="number" min="0" step="0.01" value="5.5"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label class="fl" for="platform">Transaction / payment fee <span class="hint">% of what the buyer pays</span></label>
+            <div class="suffix"><input id="platform" type="number" min="0" step="0.01" value="2.24"><span>%</span></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="fl" for="fixed">Fixed fee per order</label>
+            <div class="suffix"><input id="fixed" type="number" min="0" step="0.01" value="0"><span id="fixedcur">₱</span></div>
+          </div>
+          <div class="field">
+            <label class="fl" for="program">Programme fee <span class="hint">free shipping, cashback</span></label>
+            <div class="suffix"><input id="program" type="number" min="0" step="0.01" value="0"><span>%</span></div>
+          </div>
+        </div>
+        <p class="note" id="chnote">Shopee PH: commission varies by category...</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><h2>The maths, line by line</h2><span class="hint2">per order</span></div>
+        <table class="br">
+          <tr><td>Order total (item + shipping)</td><td id="r-rev">₱0.00</td></tr>
+          <tr class="sub"><td>Commission</td><td id="r-comm">₱0.00</td></tr>
+          <tr class="sub"><td>Transaction / payment fee</td><td id="r-platform">₱0.00</td></tr>
+          <tr class="sub"><td>Programme fee</td><td id="r-program">₱0.00</td></tr>
+          <tr class="sub"><td>Fixed fee</td><td id="r-fixed">₱0.00</td></tr>
+          <tr class="line"><td>Platform fees</td><td id="r-fees">₱0.00</td></tr>
+          <tr><td>Your costs</td><td id="r-costs">₱0.00</td></tr>
+          <tr class="total"><td>Net profit</td><td id="r-net">₱0.00</td></tr>
+        </table>
+        <div class="targetbox">
+          <p class="k">Price you need for a target margin</p>
+          <div class="in">Keep <input id="target" type="number" min="0" max="90" step="1" value="30" aria-label="target margin percent">% of revenue as profit</div>
+          <p class="v" id="targetprice2">—</p>
+        </div>
+      </div>
+
+      <section class="card compare">
+        <div class="card-head"><h2>Same order on every channel</h2><span class="hint2">your costs stay the same</span></div>
+        <table>
+          <thead>
+            <tr><th>Channel</th><th>Fees</th><th class="keepcell">You keep</th><th>Margin</th></tr>
+          </thead>
+          <tbody id="cmptable"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p><strong>Want this for every order, not one at a time?</strong><br>The fee &amp; profit tracker workbook does this for 500 orders, with a dashboard, payout check and 12-month P&amp;L.<br><b>Launch week: code LAUNCH40 · 40% off · first 20 buyers.</b></p>
+    <span class="btns">
+      <a href="https://atomix65.gumroad.com/l/shopify-profit-tracker-lite/LAUNCH40?wanted=true">See the $19 tracker — $11.40 with LAUNCH40</a>
+      <a class="ghost" href="https://atomix65.gumroad.com/l/fee-net-profit-starter-kit/LAUNCH40?wanted=true">Starter Kit — $5.40</a>
+      <a class="ghost" href="https://atomix65.gumroad.com/l/margin-check-free">Get the free sheet</a>
+    </span>
+  </div>
+
+  <p class="foot">
+    Rates are sample marketplace values published around December 2026 and are examples only: your category, seller type (Marketplace/Mall, BXP, Promo Xtra) and programme participation change them, and caps are not applied here. Check Seller Centre and your own payout statement before you price. This calculator is not tax or accounting advice.
+    Operated by Mozzi Works · <a href="https://mozzi-works.com/">mozzi-works.com</a>
+  </p>
+
+  <div class="foot-legal" role="contentinfo">
+    <p class="nonaffil">Independent calculator operated by Mozzi Works. Not affiliated with, endorsed by, or sponsored by Shopee, TikTok Shop, Lazada, or Gumroad. All trademarks are the property of their respective owners.</p>
+    <p>Operated by Mozzi Works (Kwanghyeon Baek) · Contact: <a href="mailto:cherycookie2@gmail.com">cherycookie2@gmail.com</a> · Seoul, Republic of Korea</p>
+    <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <a href="https://mozzi-works.com/">mozzi-works.com</a></p>
+  </div>
+
+  <div class="sticky" aria-hidden="true">
+    <div><p class="k">You keep</p><p class="v" id="stick-keep">₱0.00</p></div>
+    <div class="m">Margin<b id="stick-marg">—</b></div>
+  </div>
+</div>
+
+<script>
+/* Shopee · TikTok Shop · Lazada Margin Calculator (SEA English) — core math, no DOM.
+   Multi-currency (PHP / MYR / SGD / IDR / THB / USD), fee bases kept separate:
+   commission is charged on the item price, the transaction fee on what the buyer pays.
+   Tested by test/core_sea.test.js with node. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) { module.exports = factory(); }
+  else { root.FeeCalcSEA = factory(); }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var MARKETS = [
+    { id: 'PH', name: 'Philippines', currency: 'PHP', symbol: '\u20b1', decimals: 2, scale: 5000,
+      presets: [49, 149, 399, 799, 1499], price: 899, cogs: 420, shipCost: 65, pack: 15, ads: 60 },
+    { id: 'MY', name: 'Malaysia', currency: 'MYR', symbol: 'RM ', decimals: 2, scale: 500,
+      presets: [9, 29, 59, 99, 199], price: 79, cogs: 32, shipCost: 5.5, pack: 1.2, ads: 4 },
+    { id: 'SG', name: 'Singapore', currency: 'SGD', symbol: 'S$', decimals: 2, scale: 300,
+      presets: [5, 15, 39, 79, 149], price: 49, cogs: 19, shipCost: 2.8, pack: 0.6, ads: 2.5 },
+    { id: 'ID', name: 'Indonesia', currency: 'IDR', symbol: 'Rp', decimals: 0, scale: 2000000,
+      presets: [50000, 100000, 250000, 500000, 1000000], price: 199000, cogs: 95000, shipCost: 18000, pack: 3000, ads: 12000 },
+    { id: 'TH', name: 'Thailand', currency: 'THB', symbol: '\u0e3f', decimals: 2, scale: 3000,
+      presets: [99, 299, 599, 999, 1999], price: 690, cogs: 310, shipCost: 45, pack: 10, ads: 40 },
+    { id: 'USD', name: 'US dollar (cross-border)', currency: 'USD', symbol: '$', decimals: 2, scale: 200,
+      presets: [5, 10, 20, 35, 79], price: 24, cogs: 9, shipCost: 4, pack: 0.8, ads: 3 }
+  ];
+
+  /* Sample marketplace rates, December 2026. Every field is editable in the page;
+     these are typical non-Mall / Marketplace values, not a category lookup. */
+  var PRESETS = {
+    'shopee-PH':   { commission: 5.5,  platform: 2.24, fixed: 0,    program: 0,
+      note: 'Shopee PH: commission varies by category (roughly 4.5–6% for Marketplace, higher for Mall); transaction fee 2.24% of what the buyer pays, VAT inclusive. New sellers are exempt from commission for 90 days.' },
+    'shopee-MY':   { commission: 9.0,  platform: 3.78, fixed: 0,    program: 0,
+      note: 'Shopee MY: commission by category (many categories reduced or waived since 2026) + transaction fee 3.78% including 8% SST. Free-shipping and cashback programmes are extra.' },
+    'shopee-SG':   { commission: 12.0, platform: 3.27, fixed: 0,    program: 0,
+      note: 'Shopee SG: non-Mall commission around 10.9% (Promo Xtra) to 14.17% by category, GST inclusive; transaction fee 3.27% of the final payment including shipping.' },
+    'shopee-ID':   { commission: 7.0,  platform: 1.8,  fixed: 1250, program: 0,
+      note: 'Shopee ID: commission 3.78–11.70% by category, plus a 1.8% service fee and IDR 1,250 per transaction. Enter your category rate from Seller Centre.' },
+    'shopee-TH':   { commission: 10.0, platform: 3.21, fixed: 1.07, program: 0,
+      note: 'Shopee TH: commission by category (about 8–18%), transaction fee 3.21%, plus THB 1.07 per transaction.' },
+    'shopee-USD':  { commission: 8.0,  platform: 2.5,  fixed: 0,    program: 0,
+      note: 'Cross-border reference only: enter the commission and fees that appear on your own Shopee statement, converted to USD.' },
+
+    'tiktok-PH':   { commission: 6.0,  platform: 2.24, fixed: 5,    program: 6.5,
+      note: 'TikTok Shop PH: commission by sub-category (about 5–10%), transaction fee 2.24%, order processing PHP 5, shipping service fee 5.5% (capped at PHP 100 per item) and seller growth fee 1–1.5% — the last two sit in the programme fee below.' },
+    'tiktok-MY':   { commission: 9.0,  platform: 3.78, fixed: 0,    program: 0,
+      note: 'TikTok Shop MY: commission by category, charged on item price after your discount; transaction fee 3.78% including SST on item + buyer shipping. BXP sellers pay a 4.86% BXP service fee — add it as a programme fee if you joined.' },
+    'tiktok-SG':   { commission: 8.0,  platform: 3.27, fixed: 0,    program: 0,
+      note: 'TikTok Shop SG: commission by category (about 5–12%), transaction fee 3.27% on the buyer-paid amount. Programme and shipping-subsidy fees are extra.' },
+    'tiktok-ID':   { commission: 9.25, platform: 0,    fixed: 1250, program: 0,
+      note: 'TikTok Shop ID (with Tokopedia): platform commission 2.5–10.2% plus dynamic commission 3–8% capped at IDR 60,000 per item; the 9.25% here is a sample of the two combined. Order processing IDR 1,250.' },
+    'tiktok-TH':   { commission: 8.0,  platform: 3.21, fixed: 0,    program: 0,
+      note: 'TikTok Shop TH: commission by category (about 5–12%), transaction fee 3.21%. Campaign and free-shipping fees are extra.' },
+    'tiktok-USD':  { commission: 8.0,  platform: 2.5,  fixed: 0,    program: 0,
+      note: 'Cross-border reference only: use the commission and fees on your own TikTok Shop statement.' },
+
+    'lazada-PH':   { commission: 9.5,  platform: 2.24, fixed: 5,    program: 0,
+      note: 'Lazada PH: Marketplace commission 8.5–10.5% by category, payment fee 2.24% of what the buyer pays including shipping, order processing PHP 5. Free-shipping or LazCoins programmes are extra.' },
+    'lazada-MY':   { commission: 20.25, platform: 3.78, fixed: 0,   program: 0,
+      note: 'Lazada MY: all-in commission 18.5–22% before 8% SST for general merchandise (more in fashion and some FMCG), plus payment fee about 3.78% including SST. The rate above is the general-merchandise midpoint; enter the SST-inclusive rate from your statement.' },
+    'lazada-SG':   { commission: 12.0, platform: 3.27, fixed: 0,    program: 0,
+      note: 'Lazada SG: commission by category (about 10.7–14.9%), payment fee 3.27%. Programme fees are extra.' },
+    'lazada-ID':   { commission: 7.5,  platform: 1.82, fixed: 1250, program: 0,
+      note: 'Lazada ID: commission 4.03–11.70% by category, payment fee 1.82%, IDR 1,250 per transaction.' },
+    'lazada-TH':   { commission: 12.0, platform: 3.21, fixed: 0,    program: 0,
+      note: 'Lazada TH: commission by category (about 5.5–14.5%), payment fee 3.21%. Programme fees are extra.' },
+    'lazada-USD':  { commission: 10.0, platform: 2.5,  fixed: 0,    program: 0,
+      note: 'Cross-border reference only: use the rates from your own Lazada statement.' }
+  };
+
+  var CHANNELS = [
+    { id: 'shopee', name: 'Shopee' },
+    { id: 'tiktok', name: 'TikTok Shop' },
+    { id: 'lazada', name: 'Lazada' }
+  ];
+
+  function n(v) {
+    var x = typeof v === 'number' ? v : parseFloat(v);
+    return isFinite(x) ? x : 0;
+  }
+
+  function marketById(id) {
+    for (var i = 0; i < MARKETS.length; i++) { if (MARKETS[i].id === id) { return MARKETS[i]; } }
+    return MARKETS[0];
+  }
+
+  function channelById(id) {
+    for (var i = 0; i < CHANNELS.length; i++) { if (CHANNELS[i].id === id) { return CHANNELS[i]; } }
+    return CHANNELS[0];
+  }
+
+  function presetFor(market, channel) {
+    var p = PRESETS[String(channel) + '-' + String(market)];
+    if (p) { return p; }
+    return { commission: 8, platform: 2.5, fixed: 0, program: 0, note: 'Sample rate — edit the fees to match your seller statement.' };
+  }
+
+  function verdictOf(net, margin) {
+    if (net < 0) { return { label: 'LOSING MONEY', level: 'bad' }; }
+    if (margin < 0.15) { return { label: 'THIN MARGIN', level: 'warn' }; }
+    if (margin < 0.30) { return { label: 'HEALTHY', level: 'ok' }; }
+    return { label: 'STRONG', level: 'great' };
+  }
+
+  /* Full result for one order.
+     commission: % of item price. platform: % of the buyer-paid total (item + shipping).
+     program: % of item price (free-shipping / cashback / growth programmes). */
+  function compute(o) {
+    var price = n(o.price);
+    var shipping = n(o.shipping);
+    var revenue = price + shipping;
+    var commission = price * n(o.commission) / 100;
+    var platform = revenue * n(o.platform) / 100;
+    var program = price * n(o.program) / 100;
+    var fixed = n(o.fixed);
+    var fees = commission + platform + program + fixed;
+    var costs = n(o.cogs) + n(o.shipCost) + n(o.packaging) + n(o.ads) + n(o.other);
+    var net = revenue - fees - costs;
+    var margin = revenue > 0 ? net / revenue : 0;
+
+    var r = n(o.commission) / 100;
+    var q = n(o.platform) / 100;
+    var g = n(o.program) / 100;
+    var den = 1 - r - q - g;
+    var breakeven = den > 0 ? (costs + fixed - shipping * (1 - q)) / den : null;
+
+    return {
+      revenue: revenue,
+      commission: commission,
+      platform: platform,
+      program: program,
+      fixedFee: fixed,
+      fees: fees,
+      costs: costs,
+      net: net,
+      margin: margin,
+      payout: revenue - fees,
+      breakeven: breakeven,
+      verdict: revenue > 0 ? verdictOf(net, margin) : { label: '—', level: 'neutral' }
+    };
+  }
+
+  /* Item price that keeps net profit at targetPct % of revenue. */
+  function priceForMargin(o, targetPct) {
+    var r = n(o.commission) / 100;
+    var q = n(o.platform) / 100;
+    var g = n(o.program) / 100;
+    var m = n(targetPct) / 100;
+    var costs = n(o.cogs) + n(o.shipCost) + n(o.packaging) + n(o.ads) + n(o.other);
+    var shipping = n(o.shipping);
+    var den = 1 - r - q - g - m;
+    if (den <= 0) { return null; }
+    return (costs + n(o.fixed) - shipping * (1 - q - m)) / den;
+  }
+
+  /* Same order on each channel of the current market. */
+  function compare(o) {
+    var out = [];
+    for (var i = 0; i < CHANNELS.length; i++) {
+      var c = CHANNELS[i];
+      var p = presetFor(o.market, c.id);
+      var r = compute({
+        price: o.price, shipping: o.shipping, cogs: o.cogs, shipCost: o.shipCost,
+        packaging: o.packaging, ads: o.ads, other: o.other,
+        commission: p.commission, platform: p.platform, fixed: p.fixed, program: p.program
+      });
+      out.push({
+        id: c.id, name: c.name, fees: r.fees, net: r.net, margin: r.margin,
+        level: r.verdict.level, label: r.verdict.label
+      });
+    }
+    return out;
+  }
+
+  return {
+    MARKETS: MARKETS,
+    CHANNELS: CHANNELS,
+    PRESETS: PRESETS,
+    marketById: marketById,
+    channelById: channelById,
+    presetFor: presetFor,
+    compute: compute,
+    priceForMargin: priceForMargin,
+    compare: compare,
+    verdictOf: verdictOf
+  };
+});
+
+</script>
+<script>
+(function () {
+  var C = window.FeeCalcSEA;
+  var $ = function (id) { return document.getElementById(id); };
+  var selCh = $('ch'), selMk = $('market');
+  var i;
+
+  for (i = 0; i < C.MARKETS.length; i++) {
+    var om = document.createElement('option');
+    om.value = C.MARKETS[i].id;
+    om.textContent = C.MARKETS[i].name + ' · ' + C.MARKETS[i].currency;
+    selMk.appendChild(om);
+  }
+  for (i = 0; i < C.CHANNELS.length; i++) {
+    var oc = document.createElement('option');
+    oc.value = C.CHANNELS[i].id;
+    oc.textContent = C.CHANNELS[i].name;
+    selCh.appendChild(oc);
+  }
+  selMk.value = 'PH';
+
+  function market() { return C.marketById(selMk.value); }
+
+  function money(x) {
+    var m = market();
+    var d = m.decimals;
+    var v = d === 0 ? Math.round(x) : Math.round((x + (x >= 0 ? 1e-9 : -1e-9)) * 100) / 100;
+    var neg = v < 0;
+    var s = Math.abs(v).toFixed(d).split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + m.symbol + s.join('.');
+  }
+  function pct(x) { return (Math.round(x * 1000) / 10).toFixed(1) + '%'; }
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function chipMoney(x) {
+    var m = market();
+    var v = m.decimals === 0 ? Math.round(x) : Math.round(x * 100) / 100;
+    var s = Math.abs(v).toFixed(m.decimals).split('.');
+    if (s[1] === '00') { s = [s[0]]; }
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (v < 0 ? '-' : '') + m.symbol + s.join('.');
+  }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  try {
+    var saved = window.localStorage && localStorage.getItem('smsea-theme');
+    if (saved === 'dark' || saved === 'light') { root.setAttribute('data-theme', saved); }
+  } catch (e) {}
+  function paintTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    $('theme-ic').textContent = dark ? '☀' : '☾';
+  }
+  $('theme').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('smsea-theme', next); } catch (e) {}
+    paintTheme();
+  });
+
+  /* ---------- slider ---------- */
+  var pRange = $('price-range');
+  function paintSlider(val) {
+    var max = market().scale;
+    var p = Math.max(0, Math.min(100, (val / max) * 100));
+    pRange.style.setProperty('--pct', p.toFixed(2) + '%');
+    pRange.value = Math.min(Math.max(0, val), max);
+    $('pricepill').textContent = chipMoney(val);
+    var presets = $('presets').getElementsByTagName('button');
+    for (var pI = 0; pI < presets.length; pI++) {
+      var pv = parseFloat(presets[pI].getAttribute('data-p'));
+      presets[pI].className = 'preset' + (Math.abs(pv - val) < 0.005 ? ' on' : '');
+    }
+  }
+  pRange.addEventListener('input', function () {
+    $('price').value = pRange.value;
+    render();
+  });
+  function buildPresets() {
+    var box = $('presets'), list = market().presets;
+    box.innerHTML = '';
+    for (var j = 0; j < list.length; j++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset';
+      b.setAttribute('data-p', list[j]);
+      b.textContent = chipMoney(list[j]);
+      b.addEventListener('click', function () {
+        $('price').value = this.getAttribute('data-p');
+        render();
+      });
+      box.appendChild(b);
+    }
+  }
+  function placeMark(el, value) {
+    if (value === null || value < 0) { el.style.display = 'none'; return; }
+    el.style.display = 'flex';
+    el.style.left = Math.max(0, Math.min(100, (value / market().scale) * 100)).toFixed(2) + '%';
+  }
+
+  function paintCurrency() {
+    var m = market();
+    var ids = ['pricecur', 'shipcur', 'adscur', 'cogscur', 'shipcostcur', 'packcur', 'othercur', 'fixedcur'];
+    for (var k = 0; k < ids.length; k++) { $(ids[k]).textContent = m.symbol; }
+    pRange.max = m.scale;
+  }
+
+  function applyPreset() {
+    var p = C.presetFor(selMk.value, selCh.value);
+    $('commission').value = p.commission;
+    $('platform').value = p.platform;
+    $('fixed').value = p.fixed;
+    $('program').value = p.program;
+    $('chnote').textContent = p.note;
+    $('o-hint').textContent = C.channelById(selCh.value).name + ' · ' + market().name;
+    render();
+  }
+
+  function loadMarketDefaults(full) {
+    var m = market();
+    paintCurrency();
+    buildPresets();
+    if (full) {
+      $('price').value = m.price;
+      $('cogs').value = m.cogs;
+      $('shipcost').value = m.shipCost;
+      $('pack').value = m.pack;
+      $('ads').value = m.ads;
+      $('ship').value = 0;
+      $('other').value = 0;
+    }
+    applyPreset();
+  }
+
+  function opts() {
+    return {
+      market: selMk.value, channel: selCh.value,
+      price: num('price'), shipping: num('ship'),
+      cogs: num('cogs'), shipCost: num('shipcost'), packaging: num('pack'),
+      ads: num('ads'), other: num('other'),
+      commission: num('commission'), platform: num('platform'),
+      fixed: num('fixed'), program: num('program')
+    };
+  }
+
+  function setSeg(el, pctOfTotal) {
+    var p = isFinite(pctOfTotal) ? Math.max(0, pctOfTotal) : 0;
+    el.style.width = p.toFixed(3) + '%';
+    if (p < 13) { el.className = el.className.replace(/\s*hide-label/, '') + ' hide-label'; }
+    else { el.className = el.className.replace(/\s*hide-label/, ''); }
+  }
+
+  function render() {
+    var q = opts();
+    var r = C.compute(q);
+    var tgt = num('target');
+
+    $('keep').textContent = money(r.net);
+    $('keep').className = 'keep' + (r.net < 0 ? ' neg' : '');
+    var vd = $('verdict');
+    vd.textContent = r.verdict.label;
+    vd.className = 'badge ' + r.verdict.level;
+    $('marg').textContent = 'margin ' + pct(r.margin);
+    $('payoutbadge').textContent = 'payout ' + money(r.payout);
+
+    $('t-fees').textContent = money(r.fees);
+    $('t-costs').textContent = money(r.costs);
+    $('be').textContent = r.breakeven === null ? '—' : money(r.breakeven);
+    var tp = C.priceForMargin(q, tgt);
+    $('targetprice').textContent = tp === null ? 'not possible' : money(tp);
+    $('targetprice2').textContent = tp === null ? 'No price reaches that margin at these costs.' : money(tp);
+    $('t-marginlbl').textContent = tgt;
+
+    $('r-rev').textContent = money(r.revenue);
+    $('r-comm').textContent = money(r.commission);
+    $('r-platform').textContent = money(r.platform);
+    $('r-program').textContent = money(r.program);
+    $('r-fixed').textContent = money(r.fixedFee);
+    $('r-fees').textContent = money(r.fees);
+    $('r-costs').textContent = money(r.costs);
+    $('r-net').textContent = money(r.net);
+
+    var rev = r.revenue > 0 ? r.revenue : 0;
+    var feeP = rev > 0 ? (r.fees / rev) * 100 : 0;
+    var costP = rev > 0 ? (r.costs / rev) * 100 : 0;
+    var netP = rev > 0 ? (r.net / rev) * 100 : 0;
+    setSeg($('seg-fee'), feeP);
+    setSeg($('seg-cost'), costP);
+    setSeg($('seg-net'), Math.max(0, netP));
+    $('flowtotal').textContent = money(r.revenue);
+    $('lg-fee').textContent = money(r.fees);
+    $('lg-cost').textContent = money(r.costs);
+    $('lg-net').textContent = money(r.net);
+    $('lg-feep').textContent = pct(feeP / 100);
+    $('lg-costp').textContent = pct(costP / 100);
+    $('lg-netp').textContent = pct(netP / 100);
+    var bar = $('flowbar');
+    bar.className = 'flowbar' + (r.net < 0 ? ' loss' : '');
+    bar.setAttribute('aria-label', 'Fees ' + money(r.fees) + ', costs ' + money(r.costs) + ', you keep ' + money(r.net));
+    if (r.net < 0) {
+      $('flownote').innerHTML = '<b>This order loses money.</b> Fees and costs are ' + money(r.fees + r.costs) +
+        ' against an order total of ' + money(r.revenue) + '. Raise the price to at least ' +
+        (r.breakeven === null ? 'a price that covers the commission' : money(r.breakeven)) + '.';
+    } else if (r.margin < 0.15) {
+      $('flownote').textContent = 'Thin: the platform and your costs take ' + pct((feeP + costP) / 100) +
+        ' of the order. One return eats several orders like this.';
+    } else {
+      $('flownote').textContent = 'From ' + money(r.revenue) + ', ' + money(r.fees) + ' goes to platform fees, ' +
+        money(r.costs) + ' covers your own costs, and ' + money(r.net) + ' stays with you.';
+    }
+
+    paintSlider(q.price);
+    placeMark($('mark-be'), r.breakeven);
+    placeMark($('mark-tp'), tp);
+    $('stick-keep').textContent = money(r.net);
+    $('stick-marg').textContent = pct(r.margin);
+
+    var rows = C.compare(q), tb = $('cmptable'), html = '';
+    var maxAbs = 0, k;
+    for (k = 0; k < rows.length; k++) { if (Math.abs(rows[k].net) > maxAbs) { maxAbs = Math.abs(rows[k].net); } }
+    for (k = 0; k < rows.length; k++) {
+      var cur = rows[k].id === selCh.value;
+      var w = maxAbs > 0 ? Math.max(2, (Math.abs(rows[k].net) / maxAbs) * 100) : 0;
+      var barCls = rows[k].net < 0 ? 'bad' : (rows[k].margin < 0.15 ? 'thin' : 'good');
+      html += '<tr' + (cur ? ' class="this"' : '') + '><td><span class="cname">' + rows[k].name +
+        (cur ? '<span class="tag">now</span>' : '') + '</span></td><td>' + money(rows[k].fees) +
+        '</td><td class="keepcell">' + money(rows[k].net) +
+        '<div class="cbar"><i class="' + barCls + '" style="width:' + w.toFixed(1) + '%"></i></div></td><td>' +
+        pct(rows[k].margin) + '</td></tr>';
+    }
+    tb.innerHTML = html;
+  }
+
+  selMk.addEventListener('change', function () { loadMarketDefaults(true); });
+  selCh.addEventListener('change', applyPreset);
+  var ids = ['price', 'ship', 'cogs', 'shipcost', 'pack', 'ads', 'other', 'commission', 'platform', 'fixed', 'program', 'target'];
+  for (i = 0; i < ids.length; i++) {
+    $(ids[i]).addEventListener('input', render);
+    $(ids[i]).addEventListener('change', render);
+  }
+  $('print').addEventListener('click', function () { window.print(); });
+  $('reset').addEventListener('click', function () {
+    selMk.value = 'PH'; selCh.value = 'shopee'; $('target').value = 30;
+    loadMarketDefaults(true);
+  });
+
+  paintTheme();
+  loadMarketDefaults(false);
+})();
+</script>
+</body>
+</html>
