@@ -22,6 +22,7 @@ REQUIRED_PAGES = [
     "products/complete-business-finance-suite-all-7-2027.html",
     "products/complete-business-startup-bundle-2027.html",
     "products/cash-flow-pl-bep-dashboard-2027.html",
+    "products/sales-pipeline-crm-tracker-2027.html",
     "products/quotes-invoices-ar-aging-tracker-2027.html",
     "products/inventory-po-invoice-tracker-2027.html",
     "products/content-calendar-ad-roas-tracker-2027.html",
@@ -111,6 +112,17 @@ REQUIRED_FILES = [
     "assets/img/cashflow-screen-bep.png",
     "assets/img/cashflow-screen-budget.png",
     "assets/img/cashflow-screen-revenue-strip.png",
+    "assets/img/crm-cover-1280x720.png",
+    "assets/img/crm-cover-600x600.png",
+    "assets/img/crm-preview-01-whats-inside.png",
+    "assets/img/crm-preview-02-key-features.png",
+    "assets/img/crm-preview-03-setup-faq.png",
+    "assets/img/crm-screen-dashboard.png",
+    "assets/img/crm-screen-pipeline.png",
+    "assets/img/crm-screen-monthly.png",
+    "assets/img/crm-screen-rep.png",
+    "assets/img/crm-screen-customer-strip.png",
+    "assets/img/crm-screen-activity-strip.png",
     "assets/img/b7-cover-1280x720.png",
     "assets/img/b7-cover-600x600.png",
     "assets/img/b7-preview-01-whats-inside.png",
@@ -272,10 +284,13 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "7 templates live",
+                            "data-buy-link", "8 templates live",
                             "products/cash-flow-pl-bep-dashboard-2027.html",
                             "https://www.creem.io/product/prod_6msZdC7DmCzNJULDuzDDZv",
                             "https://payhip.com/b/sOzpS",
+                            "products/sales-pipeline-crm-tracker-2027.html",
+                            "https://www.creem.io/product/prod_wuozzzNAqPnSwfQAUZX4j",
+                            "https://payhip.com/b/NkzLb",
                             "products/quotes-invoices-ar-aging-tracker-2027.html",
                             "https://www.creem.io/product/prod_4FCLajXMdC4NHLhCBI7Hnz",
                             "https://payhip.com/b/i8pya",
@@ -322,6 +337,14 @@ def main() -> int:
                             "cashflow-cover-1280x720.png", "cashflow-preview-01-whats-inside.png",
                             "cashflow-screen-dashboard.png", "cashflow-screen-bep.png",
                             "cashflow-screen-pl.png", "cashflow-screen-cashflow.png"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/sales-pipeline-crm-tracker-2027.html":
+            for needle in ("https://www.creem.io/product/prod_wuozzzNAqPnSwfQAUZX4j",
+                            "https://payhip.com/b/NkzLb", "data-buy-link", "$14.90", "3,717",
+                            "crm-cover-1280x720.png", "crm-preview-01-whats-inside.png",
+                            "crm-screen-dashboard.png", "crm-screen-pipeline.png",
+                            "crm-screen-monthly.png", "crm-screen-rep.png",
+                            "crm-screen-customer-strip.png", "crm-screen-activity-strip.png"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/quotes-invoices-ar-aging-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_4FCLajXMdC4NHLhCBI7Hnz",
@@ -401,6 +424,7 @@ def main() -> int:
     for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
+                f"https://{DOMAIN}/products/sales-pipeline-crm-tracker-2027.html",
                 f"https://{DOMAIN}/products/quotes-invoices-ar-aging-tracker-2027.html",
                 f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
                 f"https://{DOMAIN}/products/content-calendar-ad-roas-tracker-2027.html",
