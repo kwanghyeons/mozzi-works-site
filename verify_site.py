@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/complete-business-finance-crm-suite-all-8-2027.html",
     "products/complete-business-finance-suite-all-7-2027.html",
     "products/complete-business-startup-bundle-2027.html",
     "products/cash-flow-pl-bep-dashboard-2027.html",
@@ -128,6 +129,11 @@ REQUIRED_FILES = [
     "assets/img/b7-preview-01-whats-inside.png",
     "assets/img/b7-preview-02-save-48pct.png",
     "assets/img/b7-preview-03-screens-order.png",
+    "assets/img/b8-cover-1280x720.png",
+    "assets/img/b8-cover-600x600.png",
+    "assets/img/b8-preview-01-whats-inside.png",
+    "assets/img/b8-preview-02-save-51pct.png",
+    "assets/img/b8-preview-03-screens-order.png",
 ]
 
 VOID = {
@@ -313,7 +319,11 @@ def main() -> int:
                             "products/complete-business-finance-suite-all-7-2027.html",
                             "https://www.creem.io/product/prod_5smPvgOoCfD5KgoSmFYX13",
                             "https://payhip.com/b/kj2zP",
-                            "$49.00", "$94.30", "SAVE 48%"):
+                            "$49.00", "$94.30", "SAVE 48%",
+                            "products/complete-business-finance-crm-suite-all-8-2027.html",
+                            "https://www.creem.io/product/prod_4Jv2PGdtN4ybvug21oi29n",
+                            "https://payhip.com/b/OFn45",
+                            "$54.00", "$109.20", "SAVE 51%"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/content-calendar-ad-roas-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_36yYXfY2adqARzMGrcldGA",
@@ -352,6 +362,14 @@ def main() -> int:
                             "qiar-cover-1280x720.png", "qiar-preview-01-whats-inside.png",
                             "qiar-screen-dashboard.png", "qiar-screen-aging.png",
                             "qiar-screen-quote.png", "qiar-screen-invoice.png"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/complete-business-finance-crm-suite-all-8-2027.html":
+            for needle in ("https://www.creem.io/product/prod_4Jv2PGdtN4ybvug21oi29n",
+                            "https://payhip.com/b/OFn45", "data-buy-link", "$54.00", "$109.20", "51%",
+                            "28,327", "b8-cover-1280x720.png", "b8-preview-01-whats-inside.png",
+                            "b8-preview-02-save-51pct.png", "b8-preview-03-screens-order.png",
+                            "crm-screen-dashboard.png", "complete-business-finance-suite-all-7-2027.html",
+                            "complete-business-startup-bundle-2027.html", "sales-pipeline-crm-tracker-2027.html"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/complete-business-finance-suite-all-7-2027.html":
             for needle in ("https://www.creem.io/product/prod_5smPvgOoCfD5KgoSmFYX13",
@@ -421,7 +439,8 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+                f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
                 f"https://{DOMAIN}/products/sales-pipeline-crm-tracker-2027.html",
