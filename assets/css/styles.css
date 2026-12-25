@@ -1110,3 +1110,26 @@ hr {
   color: var(--muted);
   font-weight: 700;
 }
+
+/* --------------------------------------------------------------------------
+   FIRST20 CTA — Payhip primary, Creem secondary
+   -------------------------------------------------------------------------- */
+
+.btn-wrap { white-space: normal; }
+
+.price-panel .btn {
+  white-space: normal;
+}
+
+.price-panel .btn + .btn {
+  margin-top: 0.6rem;
+}
+
+.product-card-foot .hero-actions .btn {
+  flex: 1 1 100%;
+}
+
+@media (max-width: 520px) {
+  .btn { white-space: normal; }
+  .promo-strip .promo-extra { display: none; }
+}
