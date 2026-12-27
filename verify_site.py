@@ -24,6 +24,7 @@ REQUIRED_PAGES = [
     "products/complete-business-startup-bundle-2027.html",
     "products/cash-flow-pl-bep-dashboard-2027.html",
     "products/sales-pipeline-crm-tracker-2027.html",
+    "products/okr-project-gantt-tracker-2027.html",
     "products/quotes-invoices-ar-aging-tracker-2027.html",
     "products/inventory-po-invoice-tracker-2027.html",
     "products/content-calendar-ad-roas-tracker-2027.html",
@@ -134,6 +135,17 @@ REQUIRED_FILES = [
     "assets/img/b8-preview-01-whats-inside.png",
     "assets/img/b8-preview-02-save-51pct.png",
     "assets/img/b8-preview-03-screens-order.png",
+    "assets/img/pm-cover-1280x720.png",
+    "assets/img/pm-cover-600x600.png",
+    "assets/img/pm-preview-01-whats-inside.png",
+    "assets/img/pm-preview-02-key-features.png",
+    "assets/img/pm-preview-03-setup-faq.png",
+    "assets/img/pm-screen-dashboard.png",
+    "assets/img/pm-screen-gantt.png",
+    "assets/img/pm-screen-load.png",
+    "assets/img/pm-screen-projects.png",
+    "assets/img/pm-screen-wbs-strip.png",
+    "assets/img/pm-screen-gantt-strip.png",
 ]
 
 VOID = {
@@ -290,13 +302,16 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "8 templates live",
+                            "data-buy-link", "9 templates live",
                             "products/cash-flow-pl-bep-dashboard-2027.html",
                             "https://www.creem.io/product/prod_6msZdC7DmCzNJULDuzDDZv",
                             "https://payhip.com/b/sOzpS",
                             "products/sales-pipeline-crm-tracker-2027.html",
                             "https://www.creem.io/product/prod_wuozzzNAqPnSwfQAUZX4j",
                             "https://payhip.com/b/NkzLb",
+                            "products/okr-project-gantt-tracker-2027.html",
+                            "https://www.creem.io/product/prod_2VejfrVA0zChBUQysLUvcc",
+                            "https://payhip.com/b/NUAzu",
                             "products/quotes-invoices-ar-aging-tracker-2027.html",
                             "https://www.creem.io/product/prod_4FCLajXMdC4NHLhCBI7Hnz",
                             "https://payhip.com/b/i8pya",
@@ -355,6 +370,14 @@ def main() -> int:
                             "crm-screen-dashboard.png", "crm-screen-pipeline.png",
                             "crm-screen-monthly.png", "crm-screen-rep.png",
                             "crm-screen-customer-strip.png", "crm-screen-activity-strip.png"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/okr-project-gantt-tracker-2027.html":
+            for needle in ("https://www.creem.io/product/prod_2VejfrVA0zChBUQysLUvcc",
+                            "https://payhip.com/b/NUAzu", "data-buy-link", "$14.90", "1,693",
+                            "pm-cover-1280x720.png", "pm-preview-01-whats-inside.png",
+                            "pm-screen-dashboard.png", "pm-screen-gantt.png",
+                            "pm-screen-load.png", "pm-screen-projects.png",
+                            "pm-screen-wbs-strip.png", "pm-screen-gantt-strip.png"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/quotes-invoices-ar-aging-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_4FCLajXMdC4NHLhCBI7Hnz",
@@ -444,6 +467,7 @@ def main() -> int:
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
                 f"https://{DOMAIN}/products/sales-pipeline-crm-tracker-2027.html",
+                f"https://{DOMAIN}/products/okr-project-gantt-tracker-2027.html",
                 f"https://{DOMAIN}/products/quotes-invoices-ar-aging-tracker-2027.html",
                 f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
                 f"https://{DOMAIN}/products/content-calendar-ad-roas-tracker-2027.html",
