@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/complete-business-finance-crm-okr-suite-all-9-2027.html",
     "products/complete-business-finance-crm-suite-all-8-2027.html",
     "products/complete-business-finance-suite-all-7-2027.html",
     "products/complete-business-startup-bundle-2027.html",
@@ -135,6 +136,11 @@ REQUIRED_FILES = [
     "assets/img/b8-preview-01-whats-inside.png",
     "assets/img/b8-preview-02-save-51pct.png",
     "assets/img/b8-preview-03-screens-order.png",
+    "assets/img/b9-cover-1280x720.png",
+    "assets/img/b9-cover-600x600.png",
+    "assets/img/b9-preview-01-whats-inside.png",
+    "assets/img/b9-preview-02-save-52pct.png",
+    "assets/img/b9-preview-03-screens-order.png",
     "assets/img/pm-cover-1280x720.png",
     "assets/img/pm-cover-600x600.png",
     "assets/img/pm-preview-01-whats-inside.png",
@@ -338,7 +344,11 @@ def main() -> int:
                             "products/complete-business-finance-crm-suite-all-8-2027.html",
                             "https://www.creem.io/product/prod_4Jv2PGdtN4ybvug21oi29n",
                             "https://payhip.com/b/OFn45",
-                            "$54.00", "$109.20", "SAVE 51%"):
+                            "$54.00", "$109.20", "SAVE 51%",
+                            "products/complete-business-finance-crm-okr-suite-all-9-2027.html",
+                            "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b",
+                            "https://payhip.com/b/G6bWX",
+                            "$59.00", "$124.10", "SAVE 52%", "b9-cover-1280x720.png"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/content-calendar-ad-roas-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_36yYXfY2adqARzMGrcldGA",
@@ -385,6 +395,18 @@ def main() -> int:
                             "qiar-cover-1280x720.png", "qiar-preview-01-whats-inside.png",
                             "qiar-screen-dashboard.png", "qiar-screen-aging.png",
                             "qiar-screen-quote.png", "qiar-screen-invoice.png"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/complete-business-finance-crm-okr-suite-all-9-2027.html":
+            for needle in ("https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b",
+                            "https://payhip.com/b/G6bWX", "data-buy-link", "$59.00", "$124.10", "52%",
+                            "30,020", "b9-cover-1280x720.png", "b9-preview-01-whats-inside.png",
+                            "b9-preview-02-save-52pct.png", "b9-preview-03-screens-order.png",
+                            "crm-screen-dashboard.png", "pm-screen-dashboard.png",
+                            "complete-business-finance-crm-suite-all-8-2027.html",
+                            "complete-business-finance-suite-all-7-2027.html",
+                            "complete-business-startup-bundle-2027.html",
+                            "okr-project-gantt-tracker-2027.html",
+                            "sales-pipeline-crm-tracker-2027.html"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/complete-business-finance-crm-suite-all-8-2027.html":
             for needle in ("https://www.creem.io/product/prod_4Jv2PGdtN4ybvug21oi29n",
@@ -462,7 +484,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
