@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/recruiting-onboarding-performance-review-tracker-2027.html",
     "products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html",
     "products/complete-business-finance-crm-okr-suite-all-9-2027.html",
     "products/complete-business-finance-crm-suite-all-8-2027.html",
@@ -173,6 +174,21 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/hr-cover-1280x720.png",
+    "assets/img/hr-cover-600x600.png",
+    "assets/img/hr-preview-01-whats-inside.png",
+    "assets/img/hr-preview-02-key-features.png",
+    "assets/img/hr-preview-03-setup-faq.png",
+    "assets/img/hr-screen-dashboard.png",
+    "assets/img/hr-screen-channels.png",
+    "assets/img/hr-screen-pipeline.png",
+    "assets/img/hr-screen-scorecard.png",
+    "assets/img/hr-screen-onboarding.png",
+    "assets/img/hr-screen-eval.png",
+    "assets/img/hr-screen-emp.png",
+    "assets/img/hr-screen-pipeline-strip.png",
+    "assets/img/hr-screen-onboarding-strip.png",
+    "assets/img/hr-screen-eval-strip.png",
 ]
 
 VOID = {
@@ -329,7 +345,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "10 templates live",
+                            "data-buy-link", "11 templates live",
+                            "products/recruiting-onboarding-performance-review-tracker-2027.html",
+                            "https://payhip.com/b/S6Fcy",
+                            "https://www.creem.io/product/prod_DXV8HEY5Eu1fh5HbBFISN",
                             "products/ecommerce-seller-profit-roas-sku-hub-2027.html",
                             "https://payhip.com/b/Vs3ZO",
                             "https://www.creem.io/product/prod_1IrCTr7lsE7h3qvwLI8bsB",
@@ -379,6 +398,19 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/recruiting-onboarding-performance-review-tracker-2027.html":
+            for needle in ("https://www.creem.io/product/prod_DXV8HEY5Eu1fh5HbBFISN",
+                            "https://payhip.com/b/S6Fcy", "data-buy-link", "$11.92", "$14.90",
+                            "2027 Recruiting, Onboarding &amp; Performance Review Tracker",
+                            "hr-cover-1280x720.png", "hr-preview-01-whats-inside.png",
+                            "hr-preview-02-key-features.png", "hr-preview-03-setup-faq.png",
+                            "hr-screen-dashboard.png", "hr-screen-channels.png",
+                            "hr-screen-pipeline.png", "hr-screen-scorecard.png",
+                            "hr-screen-onboarding.png", "hr-screen-eval.png", "hr-screen-emp.png",
+                            "hr-screen-pipeline-strip.png", "hr-screen-onboarding-strip.png",
+                            "hr-screen-eval-strip.png", "9 sheets", "8 charts", "4,611",
+                            "12-page", "ZIP · 5 files", "14.90", "11.92"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/content-calendar-ad-roas-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_36yYXfY2adqARzMGrcldGA",
@@ -485,6 +517,10 @@ def main() -> int:
                             "bundle-cover-1280x720.png", "bundle-preview-01-whats-inside.png",
                             "bundle-preview-02-save-41pct.png"):
                 check(needle in html, f"{label}: missing '{needle}'")
+        if rel != "404.html" and rel not in ("privacy.html", "terms.html", "refund-policy.html"):
+            check("shippingDetails" in html, f"{label}: GSC schema shippingDetails missing")
+            check("hasMerchantReturnPolicy" in html, f"{label}: GSC schema hasMerchantReturnPolicy missing")
+            check("aggregateRating" not in html, f"{label}: aggregateRating must not be present (no real reviews)")
         if rel in ("privacy.html", "terms.html", "refund-policy.html"):
             for needle in ("privacy.html", "terms.html", "refund-policy.html", "Last updated: December 22, 2026"):
                 check(needle in html, f"{label}: missing '{needle}'")
@@ -540,7 +576,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
