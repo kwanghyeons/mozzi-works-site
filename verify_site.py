@@ -25,6 +25,7 @@ REQUIRED_PAGES = [
     "products/complete-business-startup-bundle-2027.html",
     "products/cash-flow-pl-bep-dashboard-2027.html",
     "products/sales-pipeline-crm-tracker-2027.html",
+    "products/ecommerce-seller-profit-roas-sku-hub-2027.html",
     "products/okr-project-gantt-tracker-2027.html",
     "products/quotes-invoices-ar-aging-tracker-2027.html",
     "products/inventory-po-invoice-tracker-2027.html",
@@ -152,6 +153,20 @@ REQUIRED_FILES = [
     "assets/img/pm-screen-projects.png",
     "assets/img/pm-screen-wbs-strip.png",
     "assets/img/pm-screen-gantt-strip.png",
+    "assets/img/ec-cover-1280x720.png",
+    "assets/img/ec-cover-600x600.png",
+    "assets/img/ec-preview-01-whats-inside.png",
+    "assets/img/ec-preview-02-key-features.png",
+    "assets/img/ec-preview-03-setup-faq.png",
+    "assets/img/ec-screen-dashboard.png",
+    "assets/img/ec-screen-orders.png",
+    "assets/img/ec-screen-adspend.png",
+    "assets/img/ec-screen-channels.png",
+    "assets/img/ec-screen-sku.png",
+    "assets/img/ec-screen-monthly-pl.png",
+    "assets/img/ec-screen-sku-strip.png",
+    "assets/img/ec-screen-order-strip.png",
+    "assets/img/ec-screen-refund-strip.png",
 ]
 
 VOID = {
@@ -308,7 +323,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "9 templates live",
+                            "data-buy-link", "10 templates live",
+                            "products/ecommerce-seller-profit-roas-sku-hub-2027.html",
+                            "https://payhip.com/b/Vs3ZO",
+                            "https://www.creem.io/product/prod_1IrCTr7lsE7h3qvwLI8bsB",
                             "products/cash-flow-pl-bep-dashboard-2027.html",
                             "https://www.creem.io/product/prod_6msZdC7DmCzNJULDuzDDZv",
                             "https://payhip.com/b/sOzpS",
@@ -380,6 +398,18 @@ def main() -> int:
                             "crm-screen-dashboard.png", "crm-screen-pipeline.png",
                             "crm-screen-monthly.png", "crm-screen-rep.png",
                             "crm-screen-customer-strip.png", "crm-screen-activity-strip.png"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/ecommerce-seller-profit-roas-sku-hub-2027.html":
+            for needle in ("https://www.creem.io/product/prod_1IrCTr7lsE7h3qvwLI8bsB",
+                            "https://payhip.com/b/Vs3ZO", "data-buy-link", "$14.90", "6,560",
+                            "ec-cover-1280x720.png", "ec-preview-01-whats-inside.png",
+                            "ec-preview-02-key-features.png", "ec-preview-03-setup-faq.png",
+                            "ec-screen-dashboard.png", "ec-screen-channels.png",
+                            "ec-screen-orders.png", "ec-screen-adspend.png",
+                            "ec-screen-sku.png", "ec-screen-monthly-pl.png",
+                            "ec-screen-sku-strip.png", "ec-screen-order-strip.png",
+                            "ec-screen-refund-strip.png", "9 sheets", "6 charts",
+                            "12-page", "ZIP · 5 files", "14.90", "11.92"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/okr-project-gantt-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_2VejfrVA0zChBUQysLUvcc",
@@ -489,6 +519,7 @@ def main() -> int:
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
                 f"https://{DOMAIN}/products/sales-pipeline-crm-tracker-2027.html",
+                f"https://{DOMAIN}/products/ecommerce-seller-profit-roas-sku-hub-2027.html",
                 f"https://{DOMAIN}/products/okr-project-gantt-tracker-2027.html",
                 f"https://{DOMAIN}/products/quotes-invoices-ar-aging-tracker-2027.html",
                 f"https://{DOMAIN}/products/inventory-po-invoice-tracker-2027.html",
