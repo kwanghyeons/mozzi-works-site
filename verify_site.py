@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html",
     "products/recruiting-onboarding-performance-review-tracker-2027.html",
     "products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html",
     "products/complete-business-finance-crm-okr-suite-all-9-2027.html",
@@ -174,6 +175,23 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/cafe-cover-1280x720.png",
+    "assets/img/cafe-cover-600x600.png",
+    "assets/img/cafe-preview-01-whats-inside.png",
+    "assets/img/cafe-preview-02-key-features.png",
+    "assets/img/cafe-preview-03-setup-faq.png",
+    "assets/img/cafe-screen-dashboard.png",
+    "assets/img/cafe-screen-channels.png",
+    "assets/img/cafe-screen-menu.png",
+    "assets/img/cafe-screen-recipe.png",
+    "assets/img/cafe-screen-daily.png",
+    "assets/img/cafe-screen-purchase.png",
+    "assets/img/cafe-screen-labor.png",
+    "assets/img/cafe-screen-pl.png",
+    "assets/img/cafe-screen-bom-strip.png",
+    "assets/img/cafe-screen-menu-strip.png",
+    "assets/img/cafe-screen-daily-strip.png",
+    "assets/img/cafe-screen-pl-strip.png",
     "assets/img/hr-cover-1280x720.png",
     "assets/img/hr-cover-600x600.png",
     "assets/img/hr-preview-01-whats-inside.png",
@@ -345,7 +363,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "11 templates live",
+                            "data-buy-link", "12 templates live",
+                            "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html",
+                            "https://payhip.com/b/DSuG9",
+                            "https://www.creem.io/product/prod_1fB5f4REoY7LzwBb821PHp",
                             "products/recruiting-onboarding-performance-review-tracker-2027.html",
                             "https://payhip.com/b/S6Fcy",
                             "https://www.creem.io/product/prod_DXV8HEY5Eu1fh5HbBFISN",
@@ -398,6 +419,20 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html":
+            for needle in ("https://www.creem.io/product/prod_1fB5f4REoY7LzwBb821PHp",
+                            "https://payhip.com/b/DSuG9", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Cafe &amp; Restaurant Recipe Cost, Menu Engineering &amp; P&amp;L Hub",
+                            "cafe-cover-1280x720.png",
+                            "cafe-preview-01-whats-inside.png", "cafe-preview-02-key-features.png",
+                            "cafe-preview-03-setup-faq.png", "cafe-screen-dashboard.png",
+                            "cafe-screen-channels.png", "cafe-screen-menu.png", "cafe-screen-recipe.png",
+                            "cafe-screen-daily.png", "cafe-screen-purchase.png", "cafe-screen-labor.png",
+                            "cafe-screen-pl.png", "cafe-screen-bom-strip.png", "cafe-screen-menu-strip.png",
+                            "cafe-screen-daily-strip.png", "cafe-screen-pl-strip.png",
+                            "9 sheets", "9 charts", "7,226", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/recruiting-onboarding-performance-review-tracker-2027.html":
             for needle in ("https://www.creem.io/product/prod_DXV8HEY5Eu1fh5HbBFISN",
