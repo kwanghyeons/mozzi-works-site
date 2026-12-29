@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/dropshipping-sourcing-margin-dashboard-2027.html",
     "products/rental-property-rent-roll-cap-rate-dashboard-2027.html",
     "products/gym-pt-studio-member-attendance-billing-dashboard-2027.html",
     "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html",
@@ -178,6 +179,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/sourcing-cover-1280x720.png",
+    "assets/img/sourcing-cover-600x600.png",
+    "assets/img/sourcing-preview-01-whats-inside.png",
+    "assets/img/sourcing-preview-02-key-features.png",
+    "assets/img/sourcing-preview-03-setup-faq.png",
+    "assets/img/sourcing-screen-dashboard.png",
+    "assets/img/sourcing-screen-profit.png",
+    "assets/img/sourcing-screen-payments.png",
+    "assets/img/sourcing-screen-fees.png",
+    "assets/img/sourcing-screen-claims.png",
+    "assets/img/sourcing-screen-products.png",
+    "assets/img/sourcing-screen-orders.png",
+    "assets/img/sourcing-screen-pl-strip.png",
     "assets/img/rental-cover-1280x720.png",
     "assets/img/rental-cover-600x600.png",
     "assets/img/rental-preview-01-whats-inside.png",
@@ -406,7 +420,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "15 templates live",
+                            "data-buy-link", "16 templates live",
+                            "products/dropshipping-sourcing-margin-dashboard-2027.html",
+                            "https://payhip.com/b/k4ad1",
+                            "https://www.creem.io/product/prod_73Ronn74NHbSSLnts1xAPE",
                             "products/rental-property-rent-roll-cap-rate-dashboard-2027.html",
                             "https://payhip.com/b/Q1uts",
                             "https://www.creem.io/product/prod_6fSgwpLDh4vX98QLVzL8KL",
@@ -471,6 +488,20 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/dropshipping-sourcing-margin-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_73Ronn74NHbSSLnts1xAPE",
+                            "https://payhip.com/b/k4ad1", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Dropshipping, Sourcing &amp; Multi-Currency Margin Dashboard",
+                            "sourcing-cover-1280x720.png",
+                            "sourcing-preview-01-whats-inside.png", "sourcing-preview-02-key-features.png",
+                            "sourcing-preview-03-setup-faq.png", "sourcing-screen-dashboard.png",
+                            "sourcing-screen-profit.png", "sourcing-screen-payments.png",
+                            "sourcing-screen-fees.png", "sourcing-screen-claims.png",
+                            "sourcing-screen-products.png", "sourcing-screen-orders.png",
+                            "sourcing-screen-pl-strip.png",
+                            "9 sheets", "10 charts", "4,026", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/rental-property-rent-roll-cap-rate-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_6fSgwpLDh4vX98QLVzL8KL",
@@ -704,7 +735,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
