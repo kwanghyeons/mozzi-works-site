@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html",
     "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html",
     "products/recruiting-onboarding-performance-review-tracker-2027.html",
     "products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html",
@@ -175,6 +176,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/saas-cover-1280x720.png",
+    "assets/img/saas-cover-600x600.png",
+    "assets/img/saas-preview-01-whats-inside.png",
+    "assets/img/saas-preview-02-key-features.png",
+    "assets/img/saas-preview-03-setup-faq.png",
+    "assets/img/saas-screen-dashboard.png",
+    "assets/img/saas-screen-mrr.png",
+    "assets/img/saas-screen-cohort.png",
+    "assets/img/saas-screen-cac.png",
+    "assets/img/saas-screen-cash.png",
+    "assets/img/saas-screen-ledger.png",
+    "assets/img/saas-screen-customers.png",
+    "assets/img/saas-screen-mrr-strip.png",
     "assets/img/cafe-cover-1280x720.png",
     "assets/img/cafe-cover-600x600.png",
     "assets/img/cafe-preview-01-whats-inside.png",
@@ -363,7 +377,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "12 templates live",
+                            "data-buy-link", "13 templates live",
+                            "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html",
+                            "https://payhip.com/b/z5PO8",
+                            "https://www.creem.io/product/prod_65hQz28tVcxVy41lvD7Add",
                             "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html",
                             "https://payhip.com/b/DSuG9",
                             "https://www.creem.io/product/prod_1fB5f4REoY7LzwBb821PHp",
@@ -419,6 +436,19 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_65hQz28tVcxVy41lvD7Add",
+                            "https://payhip.com/b/z5PO8", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 SaaS MRR, Churn, Cohort &amp; LTV/CAC Dashboard",
+                            "saas-cover-1280x720.png",
+                            "saas-preview-01-whats-inside.png", "saas-preview-02-key-features.png",
+                            "saas-preview-03-setup-faq.png", "saas-screen-dashboard.png",
+                            "saas-screen-mrr.png", "saas-screen-cohort.png", "saas-screen-cac.png",
+                            "saas-screen-cash.png", "saas-screen-ledger.png", "saas-screen-customers.png",
+                            "saas-screen-mrr-strip.png",
+                            "9 sheets", "10 charts", "1,950", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html":
             for needle in ("https://www.creem.io/product/prod_1fB5f4REoY7LzwBb821PHp",
@@ -611,7 +641,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
