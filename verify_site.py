@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/gym-pt-studio-member-attendance-billing-dashboard-2027.html",
     "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html",
     "products/cafe-restaurant-recipe-cost-pnl-hub-2027.html",
     "products/recruiting-onboarding-performance-review-tracker-2027.html",
@@ -176,6 +177,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/studio-cover-1280x720.png",
+    "assets/img/studio-cover-600x600.png",
+    "assets/img/studio-preview-01-whats-inside.png",
+    "assets/img/studio-preview-02-key-features.png",
+    "assets/img/studio-preview-03-setup-faq.png",
+    "assets/img/studio-screen-dashboard.png",
+    "assets/img/studio-screen-attendance.png",
+    "assets/img/studio-screen-ledger.png",
+    "assets/img/studio-screen-members.png",
+    "assets/img/studio-screen-renewal.png",
+    "assets/img/studio-screen-payroll.png",
+    "assets/img/studio-screen-pl.png",
+    "assets/img/studio-screen-pass-strip.png",
     "assets/img/saas-cover-1280x720.png",
     "assets/img/saas-cover-600x600.png",
     "assets/img/saas-preview-01-whats-inside.png",
@@ -377,7 +391,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "13 templates live",
+                            "data-buy-link", "14 templates live",
+                            "products/gym-pt-studio-member-attendance-billing-dashboard-2027.html",
+                            "https://payhip.com/b/fPNY2",
+                            "https://www.creem.io/product/prod_2hRtPke4c7vCe7CCVB6ygM",
                             "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html",
                             "https://payhip.com/b/z5PO8",
                             "https://www.creem.io/product/prod_65hQz28tVcxVy41lvD7Add",
@@ -436,6 +453,20 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/gym-pt-studio-member-attendance-billing-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_2hRtPke4c7vCe7CCVB6ygM",
+                            "https://payhip.com/b/fPNY2", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Gym, PT &amp; Studio Member, Attendance &amp; Billing Dashboard",
+                            "studio-cover-1280x720.png",
+                            "studio-preview-01-whats-inside.png", "studio-preview-02-key-features.png",
+                            "studio-preview-03-setup-faq.png", "studio-screen-dashboard.png",
+                            "studio-screen-attendance.png", "studio-screen-ledger.png",
+                            "studio-screen-members.png", "studio-screen-renewal.png",
+                            "studio-screen-payroll.png", "studio-screen-pl.png",
+                            "studio-screen-pass-strip.png",
+                            "9 sheets", "10 charts", "23,602", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_65hQz28tVcxVy41lvD7Add",
@@ -641,7 +672,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
