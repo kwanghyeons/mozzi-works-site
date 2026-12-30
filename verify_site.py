@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html",
     "products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html",
     "products/dropshipping-sourcing-margin-dashboard-2027.html",
     "products/rental-property-rent-roll-cap-rate-dashboard-2027.html",
@@ -180,6 +181,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/stay-cover-1280x720.png",
+    "assets/img/stay-cover-600x600.png",
+    "assets/img/stay-preview-01-whats-inside.png",
+    "assets/img/stay-preview-02-key-features.png",
+    "assets/img/stay-preview-03-setup-faq.png",
+    "assets/img/stay-screen-dashboard.png",
+    "assets/img/stay-screen-bookings.png",
+    "assets/img/stay-screen-settlement.png",
+    "assets/img/stay-screen-cleaning.png",
+    "assets/img/stay-screen-opex.png",
+    "assets/img/stay-screen-profit.png",
+    "assets/img/stay-screen-rooms.png",
+    "assets/img/stay-screen-profit-strip.png",
     "assets/img/creator-cover-1280x720.png",
     "assets/img/creator-cover-600x600.png",
     "assets/img/creator-preview-01-whats-inside.png",
@@ -434,7 +448,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "17 templates live",
+                            "data-buy-link", "18 templates live",
+                            "products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html",
+                            "https://payhip.com/b/ObpG1",
+                            "https://www.creem.io/product/prod_1PGFNLP8BG3TALsyYSNuR1",
                             "products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html",
                             "https://payhip.com/b/PNMEF",
                             "https://www.creem.io/product/prod_6IQf1ukEzMTFRUUbNOg7JJ",
@@ -505,6 +522,20 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_1PGFNLP8BG3TALsyYSNuR1",
+                            "https://payhip.com/b/ObpG1", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Airbnb &amp; Vacation Rental Booking, Fee &amp; P&amp;L Dashboard",
+                            "stay-cover-1280x720.png",
+                            "stay-preview-01-whats-inside.png", "stay-preview-02-key-features.png",
+                            "stay-preview-03-setup-faq.png", "stay-screen-dashboard.png",
+                            "stay-screen-bookings.png", "stay-screen-settlement.png",
+                            "stay-screen-cleaning.png", "stay-screen-opex.png",
+                            "stay-screen-profit.png", "stay-screen-rooms.png",
+                            "stay-screen-profit-strip.png",
+                            "9 sheets", "9 charts", "9,633", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_6IQf1ukEzMTFRUUbNOg7JJ",
@@ -766,7 +797,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
