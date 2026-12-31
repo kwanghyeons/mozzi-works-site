@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모찌장부</title>
+  <meta name="description" content="통장·카드 내역 파일과 영수증을 맞춰 보고, 증빙이 안 보이는 지출만 목록으로 드립니다.">
+  <style>
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('fonts/프리텐다드-4-400.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('fonts/프리텐다드-5-500.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('fonts/프리텐다드-7-700.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-2: #f1f3f6;
+      --surface-3: #f8f9fb;
+      --paper-top: #fffefb;
+      --paper-bottom: #fbf8f1;
+      --paper-line: #d6dde6;
+      --paper-dash: #bcc7d6;
+
+      --text-1: #191f28;
+      --text-2: #3b4656;
+      --text-3: #596575;
+
+      --border: #e5e8eb;
+      --border-subtle: #eff1f4;
+      --border-strong: #cfd6de;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-tint: #e6f0ff;
+      --primary-border: #bfdbfe;
+
+      --warn-text: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+
+      --danger-text: #991b1b;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.24);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text-1);
+      background: var(--bg);
+      overflow-x: clip;
+      word-break: keep-all;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ----------------------------------------------------------------------
+       상단 헤더
+       ---------------------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-desktop-only {
+      display: none;
+    }
+
+    /* ----------------------------------------------------------------------
+       첫 화면 (390x844 안에 제목·영수증 예시 목록·문의 칸 수용)
+       ---------------------------------------------------------------------- */
+    .hero {
+      position: relative;
+      background-color: #edf3fc;
+      background-image:
+        radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 1px),
+        linear-gradient(180deg, #f3f7fe 0%, #e7f0fd 100%);
+      background-size: 20px 20px, 100% 100%;
+      border-bottom: 1px solid var(--primary-border);
+      padding: 18px 0 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      margin: 0 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      color: var(--text-1);
+    }
+
+    .hero-accent {
+      display: block;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      margin: 0 auto;
+      max-width: 480px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
+    /* 영수증 종이 소재 카드 (순수 CSS 톱니 절취선 + 점선 구분선 + 미색 종이 질감) */
+    .hero-receipt {
+      width: 100%;
+      max-width: 440px;
+      margin: 6px auto 8px;
+      filter:
+        drop-shadow(0 12px 24px rgba(15, 23, 42, 0.1))
+        drop-shadow(0 2px 5px rgba(15, 23, 42, 0.06));
+    }
+
+    .receipt-slip {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(148, 163, 184, 0.03) 0px,
+          rgba(148, 163, 184, 0.03) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
+        linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+      padding: 14px 12px 14px;
+      border-left: 1px solid rgba(188, 199, 214, 0.55);
+      border-right: 1px solid rgba(188, 199, 214, 0.55);
+    }
+
+    .receipt-slip::before,
+    .receipt-slip::after {
+      content: '';
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      height: 8px;
+      background-repeat: repeat-x;
+      background-size: 16px 8px;
+      pointer-events: none;
+    }
+
+    .receipt-slip::before {
+      top: -7.5px;
+      background-image: conic-gradient(from 135deg at 50% 0, var(--paper-top) 90deg, transparent 0);
+    }
+
+    .receipt-slip::after {
+      bottom: -7.5px;
+      background-image: conic-gradient(from -45deg at 50% 100%, var(--paper-bottom) 90deg, transparent 0);
+    }
+
+    .receipt-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+      padding: 0 4px 10px;
+      margin-bottom: 4px;
+      border-bottom: 1.5px dashed var(--paper-dash);
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+    }
+
+    .badge-sample {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sample-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sample-table caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .sample-table thead th {
+      padding: 7px 6px;
+      color: var(--text-3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .sample-table tbody td {
+      padding: 9px 6px;
+      color: var(--text-1);
+      border-bottom: 1px dashed var(--paper-line);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .sample-table tbody tr:last-child td {
+      border-bottom: 1.5px dashed var(--paper-dash);
+    }
+
+    .sample-table .col-num {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .sample-table .col-status {
+      text-align: right;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .status-pill--danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .status-pill--warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* 첫 화면 짧은 문의 칸 + 단추 + 안내 */
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ask-form {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-margin-top: 72px;
+    }
+
+    .ask-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      text-align: left;
+    }
+
+    .ask-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .ask-field label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-2);
+      line-height: 1.2;
+    }
+
+    .ask-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-1);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ask-field select:hover {
+      border-color: #94a3b8;
+    }
+
+    .ask-field select:focus {
+      border-color: var(--primary);
+      border-radius: var(--radius-md);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+      transition: background-color 0.15s ease, transform 0.06s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:focus-visible {
+      border-radius: var(--radius-pill);
+      box-shadow: var(--focus-ring);
+    }
+
+    .hero-note {
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .hero-note strong {
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    /* ----------------------------------------------------------------------
+       공통 섹션 레이아웃
+       ---------------------------------------------------------------------- */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section--white {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      margin: 0 0 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.3125rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+    }
+
+    /* ----------------------------------------------------------------------
+       이런 분께
+       ---------------------------------------------------------------------- */
+    .target-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .target-card {
+      position: relative;
+      padding: 18px 18px 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text-1);
+    }
+
+    .target-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--primary);
+    }
+
+    /* ----------------------------------------------------------------------
+       이렇게 진행합니다
+       ---------------------------------------------------------------------- */
+    .steps-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    .step-card {
+      counter-increment: step;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .step-card::before {
+      content: counter(step);
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-1);
+    }
+
+    /* ----------------------------------------------------------------------
+       약속
+       ---------------------------------------------------------------------- */
+    .promise-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text-1);
+    }
+
+    .promise-item::before {
+      content: '';
+      flex: 0 0 8px;
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+    }
+
+    /* ----------------------------------------------------------------------
+       요금
+       ---------------------------------------------------------------------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 20px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .price-card--featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .price-amount {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-card:not(.price-card--featured) .price-amount {
+      color: var(--text-1);
+    }
+
+    .price-unit {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-3);
+      margin-left: 4px;
+    }
+
+    .price-desc {
+      margin: 0 0 20px;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+
+    .price-card .btn-primary {
+      margin-top: auto;
+      max-width: none;
+    }
+
+    .price-status {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    /* ----------------------------------------------------------------------
+       자주 묻는 질문
+       ---------------------------------------------------------------------- */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .faq-item {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item dt {
+      margin: 0 0 8px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-1);
+    }
+
+    .faq-item dd {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+
+    /* ----------------------------------------------------------------------
+       꼬리 (푸터 — 휴대폰 14px+ 진한 글씨, 항목별 줄바꿈)
+       ---------------------------------------------------------------------- */
+    .site-footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-1);
+    }
+
+    .footer-meta {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--text-1);
+    }
+
+    .footer-company {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-1);
+      margin-bottom: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-1);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* ----------------------------------------------------------------------
+       약관·개인정보 처리방침 전용 본문 스타일 (terms.html, privacy.html)
+       ---------------------------------------------------------------------- */
+    main.doc {
+      width: 100%;
+      max-width: 720px;
+      margin: 20px auto 48px;
+      padding: 24px 18px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      color: var(--text-1);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    main.doc > :first-child {
+      margin-top: 0;
+    }
+
+    main.doc > :last-child {
+      margin-bottom: 0;
+    }
+
+    main.doc h1 {
+      margin: 0 0 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+    }
+
+    main.doc h2 {
+      margin: 28px 0 10px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      color: var(--text-1);
+    }
+
+    main.doc h3 {
+      margin: 20px 0 8px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-1);
+    }
+
+    main.doc p {
+      margin: 0 0 12px;
+      color: var(--text-2);
+    }
+
+    main.doc ul,
+    main.doc ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-2);
+    }
+
+    main.doc li {
+      margin: 6px 0;
+    }
+
+    main.doc strong {
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    main.doc hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    main.doc blockquote {
+      margin: 14px 0;
+      padding: 12px 14px;
+      background: var(--surface-3);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-2);
+      font-size: 0.875rem;
+    }
+
+    main.doc table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    main.doc thead th {
+      padding: 10px 12px;
+      background: var(--surface-3);
+      color: var(--text-2);
+      font-weight: 700;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    main.doc tbody td {
+      padding: 10px 12px;
+      color: var(--text-2);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    main.doc tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    main.doc a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    main.doc a:hover {
+      color: var(--primary-hover);
+    }
+
+    /* ----------------------------------------------------------------------
+       반응형 (태블릿·PC)
+       ---------------------------------------------------------------------- */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 40px 0 44px;
+      }
+
+      .hero h1 {
+        font-size: 2.125rem;
+      }
+
+      .hero-desc {
+        font-size: 1.0625rem;
+      }
+
+      .btn-primary {
+        font-size: 1rem;
+      }
+
+      .receipt-slip {
+        padding: 18px 18px 18px;
+      }
+
+      .sample-table thead th,
+      .sample-table tbody td {
+        padding: 11px 10px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .promise-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      main.doc {
+        margin: 32px auto 64px;
+        padding: 36px 36px 44px;
+      }
+
+      main.doc h1 {
+        font-size: 1.75rem;
+      }
+    }
+
+    @media (min-width: 840px) {
+      .header-inner {
+        min-height: 60px;
+      }
+
+      .nav-desktop-only {
+        display: inline-flex;
+      }
+
+      .site-nav {
+        gap: 8px;
+      }
+
+      .hero {
+        padding: 60px 0 60px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        grid-template-areas:
+          "copy receipt"
+          "cta receipt";
+        column-gap: 36px;
+        row-gap: 22px;
+      }
+
+      .hero-copy {
+        grid-area: copy;
+        align-self: end;
+        text-align: left;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-desc {
+        margin: 0;
+      }
+
+      .hero-receipt {
+        grid-area: receipt;
+        align-self: center;
+        max-width: none;
+        margin: 8px 0;
+      }
+
+      .hero-cta {
+        grid-area: cta;
+        align-self: start;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .target-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .target-card {
+        padding: 22px 20px 20px;
+      }
+
+      .target-card::before {
+        top: 0;
+        left: 20px;
+        right: 20px;
+        bottom: auto;
+        width: auto;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+      }
+
+      .steps-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .step-card {
+        flex-direction: column;
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">모찌장부</a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="nav-desktop-only" href="#steps">이렇게 진행합니다</a>
+        <a href="#pricing">요금</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">1인 사업자·프리랜서를 위한 증빙 정리</p>
+          <h1 id="hero-title">
+            영수증 빠진 지출,
+            <span class="hero-accent">신고 전에 찾아 드립니다</span>
+          </h1>
+          <p class="hero-desc">통장·카드 내역 파일과 영수증을 맞춰 보고, 증빙이 안 보이는 지출만 목록으로 드립니다.</p>
+        </div>
+
+        <div class="hero-receipt" id="sample" aria-labelledby="sample-title">
+          <div class="receipt-slip">
+            <div class="receipt-head">
+              <h2 class="receipt-title" id="sample-title">받으시는 목록</h2>
+              <span class="badge-sample">예시(가상 자료)</span>
+            </div>
+            <div class="table-wrap">
+              <table class="sample-table">
+                <caption>받으시는 목록 예시(가상 자료)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">날짜</th>
+                    <th scope="col">거래처</th>
+                    <th scope="col" class="col-num">금액</th>
+                    <th scope="col" class="col-status">상태</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>12-29</td>
+                    <td>가상택배</td>
+                    <td class="col-num">4,500원</td>
+                    <td class="col-status"><span class="status-pill status-pill--danger">영수증 없음</span></td>
+                  </tr>
+                  <tr>
+                    <td>12-30</td>
+                    <td>가상식당</td>
+                    <td class="col-num">38,000원</td>
+                    <td class="col-status"><span class="status-pill status-pill--danger">영수증 없음</span></td>
+                  </tr>
+                  <tr>
+                    <td>12-30</td>
+                    <td>다이소</td>
+                    <td class="col-num">12,000원</td>
+                    <td class="col-status"><span class="status-pill status-pill--warn">확인 필요</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <form id="ask" class="ask-form" action="mailto:anatomproject.kr@gmail.com" method="get">
+            <div class="ask-fields">
+              <div class="ask-field">
+                <label for="ask-accounts">통장·카드 개수</label>
+                <select id="ask-accounts" name="accounts">
+                  <option value="1개">1개</option>
+                  <option value="2개 이상(값 따로 안내)">2개 이상(값 따로 안내)</option>
+                </select>
+              </div>
+              <div class="ask-field">
+                <label for="ask-period">정리할 기간</label>
+                <select id="ask-period" name="period">
+                  <option value="한 분기">한 분기</option>
+                  <option value="6개월">6개월</option>
+                  <option value="6개월 넘음(값 따로 안내)">6개월 넘음(따로 안내)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">1회 정리 문의하기 · 5,000원(부가세 포함)</button>
+            <p class="hero-note"><strong>문의는 무료입니다.</strong> 누르면 고른 내용이 적힌 메일이 열립니다.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="for-who" aria-labelledby="for-who-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="for-who-title">이런 분께</h2>
+        </div>
+        <ul class="target-grid">
+          <li class="target-card">부가세 신고 때마다 「이 돈 어디에 썼더라」 하고 뒤지는 분</li>
+          <li class="target-card">영수증을 사진첩과 지갑에 흩어 두는 분</li>
+          <li class="target-card">세무사에게 보낼 표를 직접 만드는 분</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--white" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="steps-title">이렇게 진행합니다</h2>
+        </div>
+        <ol class="steps-list">
+          <li class="step-card">
+            <p>은행·카드 사이트에서 내역을 엑셀이나 CSV로 내려받습니다. 계좌번호·카드번호는 가리고 보내셔도 됩니다.</p>
+          </li>
+          <li class="step-card">
+            <p>가지고 있는 영수증 사진이나 파일을 함께 보냅니다.</p>
+          </li>
+          <li class="step-card">
+            <p>증빙이 없는 지출 목록과 정리한 거래 엑셀을 받습니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="promise" aria-labelledby="promise-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="promise-title">약속</h2>
+        </div>
+        <ul class="promise-list">
+          <li class="promise-item">은행·카드·홈택스 비밀번호와 인증서는 받지 않습니다.</li>
+          <li class="promise-item">받은 파일은 작업이 끝난 날부터 30일 뒤 삭제하고, 요청하시면 바로 삭제합니다.</li>
+          <li class="promise-item">세무 신고 대행이 아닙니다. 신고는 직접 하거나 세무사에게 맡깁니다.</li>
+          <li class="promise-item">자동으로 맞춘 것은 틀릴 수 있어, 확인이 필요한 줄은 따로 표시합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--white" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="pricing-title">요금</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card price-card--featured">
+            <h3>1회 정리</h3>
+            <p class="price-amount">5,000원<span class="price-unit">(부가세 포함)</span></p>
+            <p class="price-desc">한 분기 또는 6개월 가운데 하나, 통장·카드 1개, 거래 200줄까지, 작업 2일, 수정 1회</p>
+            <a class="btn-primary" href="#ask">1회 정리 문의하기 (메일 열기)</a>
+          </article>
+          <article class="price-card">
+            <h3>월 이용(직접 쓰는 장부 화면)</h3>
+            <p class="price-amount">월 2,900원<span class="price-unit">(부가세 별도)</span></p>
+            <span class="price-status">출시 준비 중</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+        </div>
+        <dl class="faq-list">
+          <div class="faq-item">
+            <dt>자동으로 은행에 연결되나요?</dt>
+            <dd>아니요. 파일을 직접 올립니다.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>손으로 쓴 영수증도 되나요?</dt>
+            <dd>사진을 읽어 보고, 못 읽은 줄은 직접 확인해 주셔야 합니다.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>세금을 줄여 주나요?</dt>
+            <dd>아니요. 빠진 증빙을 찾아 드릴 뿐이며 공제 여부는 세무사에게 확인하세요.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="footer-meta">
+        <li class="footer-company">모찌웍스</li>
+        <li>대표 백광현</li>
+        <li>사업자등록번호 110-43-36063</li>
+        <li>서울특별시 서초구 서초대로64길 31, 101동 708호(서초동)</li>
+        <li>통신판매업 신고 예정</li>
+      </ul>
+      <div class="footer-links">
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ask').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var accounts = this.accounts.value;
+      var period = this.period.value;
+      var subject = '[모찌장부] 1회 정리 문의';
+      var body = '통장·카드 개수: ' + accounts + '\n정리할 기간: ' + period + '\n';
+      location.href = 'mailto:anatomproject.kr@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
