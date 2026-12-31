@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html",
     "products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html",
     "products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html",
     "products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html",
@@ -187,6 +188,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/logis-cover-1280x720.png",
+    "assets/img/logis-cover-600x600.png",
+    "assets/img/logis-preview-01-whats-inside.png",
+    "assets/img/logis-preview-02-key-features.png",
+    "assets/img/logis-preview-03-steps-faq.png",
+    "assets/img/logis-screen-dashboard.png",
+    "assets/img/logis-screen-orders.png",
+    "assets/img/logis-screen-crm.png",
+    "assets/img/logis-screen-invoices.png",
+    "assets/img/logis-screen-settlements.png",
+    "assets/img/logis-screen-vehicles.png",
+    "assets/img/logis-screen-perf.png",
+    "assets/img/logis-screen-profit-strip.png",
     "assets/img/law-cover-1280x720.png",
     "assets/img/law-cover-600x600.png",
     "assets/img/law-preview-01-whats-inside.png",
@@ -532,7 +546,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "24 templates live",
+                            "data-buy-link", "25 templates live",
+                            "products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html",
+                            "https://payhip.com/b/gHkCx",
+                            "https://www.creem.io/product/prod_6pphabVw7tvA6nAuZSlZPf",
                             "products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html",
                             "https://payhip.com/b/ZnEOr",
                             "https://www.creem.io/product/prod_1BB1H1TVtjQfPfFnStlvjT",
@@ -624,6 +641,19 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_6pphabVw7tvA6nAuZSlZPf",
+                            "https://payhip.com/b/gHkCx", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Trucking, Freight Dispatch &amp; Fleet Settlement Dashboard",
+                            "logis-cover-1280x720.png",
+                            "logis-preview-01-whats-inside.png", "logis-preview-02-key-features.png",
+                            "logis-preview-03-steps-faq.png", "logis-screen-dashboard.png",
+                            "logis-screen-orders.png", "logis-screen-crm.png", "logis-screen-invoices.png",
+                            "logis-screen-settlements.png", "logis-screen-vehicles.png",
+                            "logis-screen-perf.png", "logis-screen-profit-strip.png",
+                            "9 sheets", "15 charts", "9,883", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_1BB1H1TVtjQfPfFnStlvjT",
@@ -979,7 +1009,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html", f"https://{DOMAIN}/products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
