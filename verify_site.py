@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html",
     "products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html",
     "products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html",
     "products/real-estate-agent-listing-commission-pl-dashboard-2027.html",
@@ -185,6 +186,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/int-cover-1280x720.png",
+    "assets/img/int-cover-600x600.png",
+    "assets/img/int-preview-01-whats-inside.png",
+    "assets/img/int-preview-02-key-features.png",
+    "assets/img/int-preview-03-steps-faq.png",
+    "assets/img/int-screen-dashboard.png",
+    "assets/img/int-screen-sites.png",
+    "assets/img/int-screen-proc.png",
+    "assets/img/int-screen-orders.png",
+    "assets/img/int-screen-bills.png",
+    "assets/img/int-screen-subs.png",
+    "assets/img/int-screen-profit.png",
+    "assets/img/int-screen-profit-strip.png",
     "assets/img/acct-cover-1280x720.png",
     "assets/img/acct-cover-600x600.png",
     "assets/img/acct-preview-01-whats-inside.png",
@@ -504,7 +518,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "22 templates live",
+                            "data-buy-link", "23 templates live",
+                            "products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html",
+                            "https://payhip.com/b/TvIhZ",
+                            "https://www.creem.io/product/prod_6X2uqKNbPgKcmc1j1P2cpQ",
                             "products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html",
                             "https://payhip.com/b/tzSXr",
                             "https://www.creem.io/product/prod_4ukFOJtI7eM17Nm1vU9ETs",
@@ -590,6 +607,19 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_6X2uqKNbPgKcmc1j1P2cpQ",
+                            "https://payhip.com/b/TvIhZ", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Interior Design &amp; Remodeling Estimate, Schedule &amp; Job Costing Dashboard",
+                            "int-cover-1280x720.png",
+                            "int-preview-01-whats-inside.png", "int-preview-02-key-features.png",
+                            "int-preview-03-steps-faq.png", "int-screen-dashboard.png",
+                            "int-screen-sites.png", "int-screen-proc.png", "int-screen-orders.png",
+                            "int-screen-bills.png", "int-screen-subs.png",
+                            "int-screen-profit.png", "int-screen-profit-strip.png",
+                            "9 sheets", "14 charts", "6,498", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_4ukFOJtI7eM17Nm1vU9ETs",
@@ -919,7 +949,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
