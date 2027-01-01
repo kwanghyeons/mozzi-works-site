@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html",
     "products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html",
     "products/flower-shop-florist-orders-flower-cost-spoilage-pl-dashboard-2027.html",
     "products/pet-grooming-salon-boarding-hotel-appointments-inventory-pl-dashboard-2027.html",
@@ -194,6 +195,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/studycafe-cover-1280x720.png",
+    "assets/img/studycafe-cover-600x600.png",
+    "assets/img/studycafe-preview-01-whats-inside.png",
+    "assets/img/studycafe-preview-02-key-features.png",
+    "assets/img/studycafe-preview-03-steps-faq.png",
+    "assets/img/studycafe-screen-dashboard.png",
+    "assets/img/studycafe-screen-orders.png",
+    "assets/img/studycafe-screen-inventory.png",
+    "assets/img/studycafe-screen-ar.png",
+    "assets/img/studycafe-screen-staff.png",
+    "assets/img/studycafe-screen-cost.png",
+    "assets/img/studycafe-screen-profit.png",
+    "assets/img/studycafe-screen-profit-strip.png",
     "assets/img/laundry-cover-1280x720.png",
     "assets/img/laundry-cover-600x600.png",
     "assets/img/laundry-preview-01-whats-inside.png",
@@ -630,7 +644,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "31 templates live",
+                            "data-buy-link", "32 templates live",
+                            "products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html",
+                            "https://www.creem.io/product/prod_2Ex5nmR2aWymJ3SqjgDd9R",
+                            "https://payhip.com/b/QJw6O",
                             "products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html",
                             "https://www.creem.io/product/prod_2SWdJhCx1d7yb9MCQ8g3er",
                             "https://payhip.com/b/RcwjW",
@@ -743,6 +760,19 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_2Ex5nmR2aWymJ3SqjgDd9R",
+                            "https://payhip.com/b/QJw6O", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Study Cafe &amp; Coworking Space — Seat Pass, Room Rental, Beverage &amp; P&amp;L Dashboard",
+                            "studycafe-cover-1280x720.png",
+                            "studycafe-preview-01-whats-inside.png", "studycafe-preview-02-key-features.png",
+                            "studycafe-preview-03-steps-faq.png", "studycafe-screen-dashboard.png",
+                            "studycafe-screen-orders.png", "studycafe-screen-inventory.png", "studycafe-screen-ar.png",
+                            "studycafe-screen-staff.png", "studycafe-screen-cost.png",
+                            "studycafe-screen-profit.png", "studycafe-screen-profit-strip.png",
+                            "9 sheets", "21 charts", "29,985", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_2SWdJhCx1d7yb9MCQ8g3er",
@@ -1189,7 +1219,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html", f"https://{DOMAIN}/products/flower-shop-florist-orders-flower-cost-spoilage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pet-grooming-salon-boarding-hotel-appointments-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pharmacy-holistic-clinic-prescription-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/auto-repair-shop-estimate-parts-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/dental-practice-appointment-billing-recall-dashboard-2027.html", f"https://{DOMAIN}/products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html", f"https://{DOMAIN}/products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html", f"https://{DOMAIN}/products/flower-shop-florist-orders-flower-cost-spoilage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pet-grooming-salon-boarding-hotel-appointments-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pharmacy-holistic-clinic-prescription-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/auto-repair-shop-estimate-parts-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/dental-practice-appointment-billing-recall-dashboard-2027.html", f"https://{DOMAIN}/products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html", f"https://{DOMAIN}/products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
