@@ -19,6 +19,7 @@ SUPPORT_EMAIL = "cherycookie2@gmail.com"
 
 REQUIRED_PAGES = [
     "index.html",
+    "products/pilates-yoga-studio-class-passes-instructor-pay-pl-dashboard-2027.html",
     "products/photo-studio-photography-bookings-prints-retouch-pl-dashboard-2027.html",
     "products/kids-cafe-indoor-playground-admissions-party-room-pl-dashboard-2027.html",
     "products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html",
@@ -197,6 +198,19 @@ REQUIRED_FILES = [
     "assets/img/ec-screen-sku-strip.png",
     "assets/img/ec-screen-order-strip.png",
     "assets/img/ec-screen-refund-strip.png",
+    "assets/img/pilates-cover-1280x720.png",
+    "assets/img/pilates-cover-600x600.png",
+    "assets/img/pilates-preview-01-whats-inside.png",
+    "assets/img/pilates-preview-02-key-features.png",
+    "assets/img/pilates-preview-03-steps-faq.png",
+    "assets/img/pilates-screen-dashboard.png",
+    "assets/img/pilates-screen-orders.png",
+    "assets/img/pilates-screen-inventory.png",
+    "assets/img/pilates-screen-ar.png",
+    "assets/img/pilates-screen-staff.png",
+    "assets/img/pilates-screen-cost.png",
+    "assets/img/pilates-screen-profit.png",
+    "assets/img/pilates-screen-profit-strip.png",
     "assets/img/photostudio-cover-1280x720.png",
     "assets/img/photostudio-cover-600x600.png",
     "assets/img/photostudio-preview-01-whats-inside.png",
@@ -672,7 +686,10 @@ def main() -> int:
         if rel == "index.html":
             for needle in ("Privacy Policy", "Terms of Service", "Refund Policy",
                             "privacy.html", "terms.html", "refund-policy.html",
-                            "data-buy-link", "34 templates live",
+                            "data-buy-link", "35 templates live",
+                            "products/pilates-yoga-studio-class-passes-instructor-pay-pl-dashboard-2027.html",
+                            "https://www.creem.io/product/prod_5wx3LDPZsniEKvgjDp1wWc",
+                            "https://payhip.com/b/T8cbj",
                             "products/photo-studio-photography-bookings-prints-retouch-pl-dashboard-2027.html",
                             "https://www.creem.io/product/prod_5gKtUlfAK24WFfgP8bDQAH",
                             "https://payhip.com/b/Mbwln",
@@ -794,6 +811,19 @@ def main() -> int:
                             "$64.00", "$139.00", "SAVE 54%", "b10-cover-1280x720.png",
                             "https://payhip.com/b/G6bWX",
                             "https://www.creem.io/product/prod_vcmxZS2ipyuiA5Rloo73b"):
+                check(needle in html, f"{label}: missing '{needle}'")
+        if rel == "products/pilates-yoga-studio-class-passes-instructor-pay-pl-dashboard-2027.html":
+            for needle in ("https://www.creem.io/product/prod_5wx3LDPZsniEKvgjDp1wWc",
+                            "https://payhip.com/b/T8cbj", "data-buy-link", "data-creem-link", "$11.92", "$14.90",
+                            "2027 Pilates &amp; Yoga Studio — Class Passes, Instructor Pay &amp; P&amp;L Dashboard",
+                            "pilates-cover-1280x720.png",
+                            "pilates-preview-01-whats-inside.png", "pilates-preview-02-key-features.png",
+                            "pilates-preview-03-steps-faq.png", "pilates-screen-dashboard.png",
+                            "pilates-screen-orders.png", "pilates-screen-inventory.png", "pilates-screen-ar.png",
+                            "pilates-screen-staff.png", "pilates-screen-cost.png",
+                            "pilates-screen-profit.png", "pilates-screen-profit-strip.png",
+                            "9 sheets", "21 charts", "29,985", "12-page", "ZIP · 5 files", "14.90", "11.92",
+                            "shippingDetails", "hasMerchantReturnPolicy"):
                 check(needle in html, f"{label}: missing '{needle}'")
         if rel == "products/photo-studio-photography-bookings-prints-retouch-pl-dashboard-2027.html":
             for needle in ("https://www.creem.io/product/prod_5gKtUlfAK24WFfgP8bDQAH",
@@ -1279,7 +1309,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8") if (ROOT / "robots.txt").is_file() else ""
     check(f"https://{DOMAIN}/sitemap.xml" in robots, "robots.txt: sitemap URL wrong")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/photo-studio-photography-bookings-prints-retouch-pl-dashboard-2027.html", f"https://{DOMAIN}/products/kids-cafe-indoor-playground-admissions-party-room-pl-dashboard-2027.html", f"https://{DOMAIN}/products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html", f"https://{DOMAIN}/products/flower-shop-florist-orders-flower-cost-spoilage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pet-grooming-salon-boarding-hotel-appointments-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pharmacy-holistic-clinic-prescription-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/auto-repair-shop-estimate-parts-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/dental-practice-appointment-billing-recall-dashboard-2027.html", f"https://{DOMAIN}/products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html", f"https://{DOMAIN}/products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
+    for url in (f"https://{DOMAIN}/", f"https://{DOMAIN}/products/pilates-yoga-studio-class-passes-instructor-pay-pl-dashboard-2027.html", f"https://{DOMAIN}/products/photo-studio-photography-bookings-prints-retouch-pl-dashboard-2027.html", f"https://{DOMAIN}/products/kids-cafe-indoor-playground-admissions-party-room-pl-dashboard-2027.html", f"https://{DOMAIN}/products/study-cafe-coworking-seat-pass-room-rental-beverage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/laundry-dry-cleaning-orders-cost-corporate-ar-pl-dashboard-2027.html", f"https://{DOMAIN}/products/flower-shop-florist-orders-flower-cost-spoilage-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pet-grooming-salon-boarding-hotel-appointments-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/pharmacy-holistic-clinic-prescription-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/auto-repair-shop-estimate-parts-inventory-pl-dashboard-2027.html", f"https://{DOMAIN}/products/dental-practice-appointment-billing-recall-dashboard-2027.html", f"https://{DOMAIN}/products/trucking-freight-dispatch-fleet-settlement-dashboard-2027.html", f"https://{DOMAIN}/products/law-firm-matter-retainer-deadline-trust-accounting-dashboard-2027.html", f"https://{DOMAIN}/products/interior-design-remodeling-estimate-job-costing-dashboard-2027.html", f"https://{DOMAIN}/products/accounting-bookkeeping-firm-retainer-ar-dashboard-2027.html", f"https://{DOMAIN}/products/medspa-aesthetic-clinic-booking-package-pl-dashboard-2027.html", f"https://{DOMAIN}/products/real-estate-agent-listing-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/hair-salon-nail-spa-booking-commission-pl-dashboard-2027.html", f"https://{DOMAIN}/products/airbnb-vacation-rental-booking-fee-pl-dashboard-2027.html", f"https://{DOMAIN}/products/youtube-creator-revenue-tax-sponsor-dashboard-2027.html", f"https://{DOMAIN}/products/dropshipping-sourcing-margin-dashboard-2027.html", f"https://{DOMAIN}/products/rental-property-rent-roll-cap-rate-dashboard-2027.html", f"https://{DOMAIN}/products/gym-pt-studio-member-attendance-billing-dashboard-2027.html", f"https://{DOMAIN}/products/saas-mrr-churn-cohort-ltv-cac-dashboard-2027.html", f"https://{DOMAIN}/products/recruiting-onboarding-performance-review-tracker-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-ecommerce-suite-all-10-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-okr-suite-all-9-2027.html", f"https://{DOMAIN}/products/complete-business-finance-crm-suite-all-8-2027.html",
                 f"https://{DOMAIN}/products/complete-business-finance-suite-all-7-2027.html",
                 f"https://{DOMAIN}/products/complete-business-startup-bundle-2027.html",
                 f"https://{DOMAIN}/products/cash-flow-pl-bep-dashboard-2027.html",
